@@ -24,11 +24,11 @@ export default function ITProjectsPage() {
       <div><p className="eyebrow">Technology / Project portfolio</p><h1 className="display mt-7 max-w-4xl">IT projects, from business need to delivery.</h1></div>
       <div className="pb-2"><p className="max-w-xl text-base leading-8 text-[var(--muted)]">A selection of digital products, business platforms and technology initiatives. Each project starts with an operating need, then moves through requirements, coordination and implementation.</p><p className="mt-7 text-xs uppercase tracking-[.16em] text-[var(--blue)]">Business context / Product direction / Delivery</p></div>
     </section>
-    <section className="bg-[#eae8e1] py-14 md:py-20"><div className="container grid gap-0 md:grid-cols-3">{disciplines.map(([n,title,desc])=><article key={n} className="border-t border-[#d2d0c8] py-6 md:mr-8"><p className="text-xs text-[var(--blue)]">{n}</p><h2 className="mt-5 text-2xl tracking-[-.05em]">{title}</h2><p className="mt-3 max-w-xs text-sm leading-7 text-[#62665f]">{desc}</p></article>)}</div></section>
+    <section className="bg-[#ebe8e1] py-14 md:py-20"><div className="container grid gap-0 md:grid-cols-3">{disciplines.map(([n,title,desc])=><article key={n} className="border-t border-[#e3e3e2] py-6 md:mr-8"><p className="text-xs text-[var(--blue)]">{n}</p><h2 className="mt-5 text-2xl tracking-[-.05em]">{title}</h2><p className="mt-3 max-w-xs text-sm leading-7 text-[#666666]">{desc}</p></article>)}</div></section>
     <section className="container py-20 md:py-28">
       <div className="mb-12 flex flex-col justify-between gap-4 md:flex-row md:items-end"><div><p className="eyebrow">Selected initiatives</p><h2 className="section-title mt-5">The project files</h2></div><p className="max-w-sm text-sm leading-7 text-[var(--muted)]">Open a project for its summary, then explore the full case study, role, scope and current status.</p></div>
       <div className="space-y-6">{projects.map((project,index)=><article key={project.id} className="grid overflow-hidden border border-[var(--line)] bg-[#eeece5] md:grid-cols-[.78fr_1.22fr]">
-        <div className={`relative flex min-h-[240px] flex-col justify-between overflow-hidden p-7 md:min-h-[330px] ${index===0?"bg-[#dce3df] text-[#334b43]":index===1?"bg-[#e5dfd4] text-[#514535]":"bg-[#dce4e9] text-[#304c60]"}`}>
+        <div className={`relative flex min-h-[240px] flex-col justify-between overflow-hidden p-7 md:min-h-[330px] ${index===0?"bg-[#e8e3dc] text-[#334b43]":index===1?"bg-[#e6e0d9] text-[#514535]":"bg-[#e5e0e9] text-[#304c60]"}`}>
           {project.image ? <img src={project.image} alt={`${project.name} project`} className="absolute inset-0 h-full w-full object-cover"/> : <div className="pointer-events-none absolute -right-16 -top-20 h-72 w-72 rounded-full border border-current opacity-20"/>}
           <div className="relative z-10 flex justify-between text-[10px] uppercase tracking-[.18em]"><span className={project.image?"bg-black/50 px-2 py-1 text-white":""}>Project file</span><span className={project.image?"bg-black/50 px-2 py-1 text-white":""}>0{index+1}</span></div>
           <div className={`relative z-10 ${project.image?"mt-auto bg-black/55 p-4 text-white":""}`}><p className="text-xs uppercase tracking-[.16em] opacity-70">{project.type}</p><p className="mt-3 max-w-md text-4xl tracking-[-.07em] md:text-5xl">{project.name}</p></div>
@@ -39,6 +39,6 @@ export default function ITProjectsPage() {
         </div>
       </article>)}</div>
     </section>
-    <footer className="bg-[#20221f] py-12 text-[#f5f3ee]"><div className="container flex flex-col justify-between gap-5 sm:flex-row sm:items-center"><p className="text-sm text-[#b6b9b2]">Technology projects within a wider operations and delivery practice.</p><Link href="/#contact" className="text-sm underline underline-offset-4">Discuss a project ↗</Link></div></footer>
+    <footer className="bg-[#421d24] py-12 text-[#ffffff]"><div className="container flex flex-col justify-between gap-5 sm:flex-row sm:items-center"><p className="text-sm text-[#d8cfd0]">Technology projects within a wider operations and delivery practice.</p><Link href="/#contact" className="text-sm underline underline-offset-4">Discuss a project ↗</Link></div></footer>
   </main>;
 }
