@@ -195,3 +195,15 @@ button, input, textarea { font: inherit; }
   .website-list article { grid-template-columns: 1fr; }
   .footer-main h2 { font-size: 44px; }
 }
+
+/* Shared components used by the case-study and technology-project routes. */
+.display { font-size: clamp(44px, 6vw, 72px); line-height: .98; letter-spacing: -.055em; font-weight: 460; }
+.section-title { font-size: clamp(36px, 5vw, 58px); line-height: 1.04; letter-spacing: -.05em; font-weight: 460; }
+.nav-link { font-size: 13px; color: var(--muted); }
+.nav-link:hover { color: var(--color-royal-violet); }
+.button-dark { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 18px; border-radius: 16px; background: var(--color-midnight-wine); color: #fff; font-size: 13px; font-weight: 500; }
+.button-dark:hover { background: #593039; }
+.project-card { border: 1px solid var(--line); border-radius: 16px; background: #fff; overflow: hidden; }
+.project-art { min-height: 250px; display: flex; align-items: center; justify-content: center; padding: 28px; position: relative; overflow: hidden; }
+.project-art img { max-height: 100px; max-width: 75%; object-fit: contain; }
+.project-art span { position: relative; z-index: 1; font-size: clamp(28px, 4vw, 48px); letter-spacing: -.06em; }
