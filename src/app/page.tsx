@@ -1,25 +1,90 @@
-const services = [
-["01","Operations management","Process improvement, SOPs, workflow design and operational routines."],
-["02","Project management","Planning, coordination, delivery tracking and stakeholder communication."],
-["03","HR operations","Employee administration, onboarding and practical people operations."],
-["04","Business systems","Digital tools, automation and reliable business workflows."],
-["05","Email setup","Professional business email, domain connection and mailbox configuration."],
-["06","Website setup","Business website setup, domain connection, hosting and launch support."]
-];
 import portfolioData from "@/data/portfolio.json";
-const websites = portfolioData.websites;
-type WorkItem = { id: string; name: string; type: string; description: string; url?: string; status?: string };
+import Link from "next/link";
+
+const services = [
+  ["01", "Operations management", "Process improvement, SOPs, workflow design and operational routines."],
+  ["02", "Project management", "Planning, coordination, delivery tracking and stakeholder communication."],
+  ["03", "HR operations", "Employee administration, onboarding and practical people operations."],
+  ["04", "Business systems", "Digital tools, automation and reliable business workflows."],
+  ["05", "Email setup", "Professional business email, domain connection and mailbox configuration."],
+  ["06", "Website setup", "Business website setup, domain connection, hosting and launch support."]
+];
+
 const projects = portfolioData.projects;
+const websites = portfolioData.websites;
 const training = portfolioData.training;
-const workItems: WorkItem[] = portfolioData.workItems;
-export default function Home(){return <main>
-<header className="container flex h-[82px] items-center justify-between border-b border-[var(--line)]"><a href="#home" className="text-[15px] font-semibold tracking-[-.04em]">Shedrack Ebete<span className="text-[var(--blue)]">.</span></a><nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation"><a className="nav-link" href="#about">About</a><a className="nav-link" href="#expertise">Services</a><a className="nav-link" href="#projects">Projects</a><a className="nav-link" href="/it-projects">IT Projects</a><a className="nav-link" href="#websites">Websites</a><a className="nav-link" href="#training">Training</a><a className="nav-link" href="#experience">Approach</a></nav><details className="relative md:hidden"><summary className="cursor-pointer list-none border border-[var(--line)] px-4 py-3 text-xs">Menu</summary><div className="absolute right-0 top-12 z-30 flex min-w-44 flex-col gap-4 border border-[var(--line)] bg-[var(--paper)] p-5 shadow-lg"><a href="#about">About</a><a href="#expertise">Services</a><a href="#projects">Projects</a><a href="/it-projects">IT Projects</a><a href="#websites">Websites</a><a href="#training">Training</a><a href="#experience">Approach</a><a href="#contact">Contact</a></div></details><a href="#contact" className="button-dark hidden sm:inline-flex">Let’s talk ↗</a></header>
-<section id="home" className="container grid min-h-[680px] items-center gap-14 py-20 lg:grid-cols-[1.2fr_.8fr]"><div><p className="eyebrow mb-8">Operations · Projects · People · Business systems</p><h1 className="display max-w-[900px]">I bring structure to <span className="text-[var(--blue)]">people, processes and ideas.</span></h1><div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><p className="max-w-[440px] text-[15px] leading-7 text-[var(--muted)]">I help organisations organise their work, coordinate delivery and put practical business systems in place.</p><div className="flex flex-wrap gap-3"><a className="button-dark" href="#projects">Explore my work</a><a className="button-outline" href="#contact">Get in touch</a></div></div></div><div className="relative mx-auto aspect-[4/5] w-full max-w-[390px] overflow-hidden bg-[#d9ddd8]">{portfolioData.profileImage?<img src={portfolioData.profileImage} alt="Portrait of Shedrack Ebete" className="h-full w-full object-cover object-top"/>:<div className="flex h-full flex-col justify-between bg-[#d9ddd8] p-8 text-[#315a70]"><span className="text-[7rem] leading-none tracking-[-.1em]">SE</span><div><p className="eyebrow">Operations · Projects</p><p className="mt-2 text-2xl tracking-[-.05em]">Shedrack Ebete</p></div></div>}</div></section>
-<section id="about" className="bg-[#eae8e1] py-24"><div className="container grid gap-12 md:grid-cols-[.65fr_1.35fr]"><div><p className="eyebrow">01 / About</p><p className="mt-5 text-sm text-[var(--muted)]">Operations and project professional</p></div><div><h2 className="section-title max-w-[760px]">I work where people, processes and technology meet.</h2><div className="mt-8 grid gap-8 md:grid-cols-2"><p className="text-[15px] leading-7 text-[#5f625c]">My work centres on making business operations easier to understand, manage and improve. I break complex priorities into clear processes, practical plans and accountable actions.</p><p className="text-[15px] leading-7 text-[#5f625c]">Alongside operations and project work, I contribute to digital product development and help businesses establish professional email and website foundations.</p></div></div></div></section>
-<section id="expertise" className="container py-24"><div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="eyebrow mb-5">02 / Services</p><h2 className="section-title">What I work on</h2></div><p className="max-w-[340px] text-sm leading-6 text-[var(--muted)]">Practical support for organisations that need better structure, reliable delivery and useful digital foundations.</p></div><div className="grid gap-x-12 md:grid-cols-2">{services.map(([n,t,d])=><article key={n} className="grid gap-3 border-t border-[var(--line)] py-7 sm:grid-cols-[55px_1fr]"><span className="text-xs text-[var(--blue)]">{n}</span><div><h3 className="text-xl tracking-[-.04em]">{t}</h3><p className="mt-2 max-w-[440px] text-sm leading-6 text-[var(--muted)]">{d}</p></div></article>)}</div></section>
-<section id="projects" className="bg-[#eae8e1] py-24"><div className="container"><div className="mb-14 flex flex-col justify-between gap-5 md:flex-row md:items-end"><div><p className="eyebrow mb-5">03 / Selected work</p><h2 className="section-title">Projects & initiatives</h2></div><p className="max-w-[350px] text-sm leading-6 text-[var(--muted)]">Product and business work across operations, technology and service delivery.</p></div><div className="grid gap-5 md:grid-cols-2">{projects.map((p,i)=><article key={p.name} className="project-card"><div className={`project-art ${i===0?"bg-[#dce3df] text-[#334b43]":i===1?"bg-[#e5dfd4] text-[#514535]":"bg-[#dce4e9] text-[#304c60]"}`}>{p.logo||p.image?<img src={p.logo||p.image} alt={p.name+" visual"} className="relative z-10 max-h-24 max-w-[70%] object-contain"/>:<span>{p.name}</span>}<small className="absolute right-6 top-6 text-[10px] tracking-widest">0{i+1}</small></div><div className="flex min-h-[245px] flex-col justify-between p-7"><div><p className="eyebrow">{p.type}</p><h3 className="mt-3 text-2xl tracking-[-.05em]">{p.name}</h3><p className="mt-3 text-sm leading-7 text-[var(--muted)]">{p.description}</p></div><div className="mt-7 flex items-center justify-between gap-3"><span className="text-xs text-[var(--muted)]">{p.status}</span>{p.url?<div className="flex flex-wrap gap-4"><a className="text-xs font-semibold text-[var(--blue)] underline underline-offset-4" href={`/projects/${p.id}`}>Read case study ↗</a><a className="text-xs text-[var(--muted)] underline underline-offset-4" href={p.url} target="_blank" rel="noreferrer">Visit website ↗</a></div>:<span className="text-xs text-[var(--muted)]">Website link to be added</span>}</div></div></article>)}</div></div></section>
-<section id="websites" className="container py-20"><div className="mb-10"><p className="eyebrow mb-5">04 / Websites & digital platforms</p><h2 className="section-title">Websites and platforms</h2><p className="mt-4 max-w-xl text-sm leading-7 text-[var(--muted)]">A closer look at selected digital platforms and business websites, including their purpose and current stage.</p></div><div className="grid gap-5 md:grid-cols-3">{websites.map((site)=><article key={site.id} className="border-t border-[var(--line)] py-6"><p className="eyebrow">{site.organisation}</p><h3 className="mt-3 text-2xl tracking-[-.05em]">{site.name}</h3><p className="mt-3 text-sm leading-7 text-[var(--muted)]">{site.scope}</p><p className="mt-4 text-xs text-[var(--muted)]">{site.status}</p><div className="mt-6 flex flex-wrap gap-4">{site.id!=="optiflow-site"&&<a className="text-xs font-semibold text-[var(--blue)] underline underline-offset-4" href={site.id==="atelieros-site"?"/projects/atelieros":"/projects/sowvera"}>Read project details ↗</a>}<a className="text-xs text-[var(--muted)] underline underline-offset-4" href={site.url} target="_blank" rel="noreferrer">Visit website ↗</a></div></article>)}</div></section>
-<section id="training" className="container py-24"><div className="grid gap-12 md:grid-cols-[.65fr_1.35fr]"><div><p className="eyebrow">04 / Training & facilitation</p><h2 className="section-title mt-5">Helping people work with greater impact.</h2></div><div><p className="max-w-[620px] text-sm leading-7 text-[var(--muted)]">I facilitate corporate and professional training, translating workplace expectations into practical behaviours, clearer execution and stronger ownership.</p><div className="mt-8 border-t border-[var(--line)]">{training.map((item)=><article key={item.id} className="grid gap-2 border-b border-[var(--line)] py-6 sm:grid-cols-[1fr_1.4fr]"><div><h3 className="text-lg">{item.organisation}</h3><p className="mt-1 text-xs text-[var(--muted)]">{item.detail}</p></div><p className="text-sm leading-6 text-[var(--muted)]">{item.title}</p></article>)}</div></div></div></section>
-<section id="experience" className="bg-[#eae8e1] py-20"><div className="container grid gap-6 md:grid-cols-[.65fr_1.35fr]"><div><p className="eyebrow">05 / Approach</p><h2 className="section-title mt-5">Clear thinking. Organised work. Accountable delivery.</h2></div><p className="max-w-[650px] text-base leading-8 text-[#5f625c]">I bring structure to day-to-day operations, help teams understand priorities and build processes that can be followed, measured and improved. My approach is practical: understand the work, clarify ownership, establish a workable system and follow through.</p></div></section>
-<footer id="contact" className="bg-[#20221f] py-20 text-[#f5f3ee]"><div className="container"><p className="eyebrow !text-[#a9c0cc]">06 / Contact</p><div className="mt-8 grid gap-10 md:grid-cols-[1fr_auto] md:items-end"><div><h2 className="max-w-[760px] text-5xl leading-[.98] tracking-[-.07em] md:text-7xl">Let’s make work work better.</h2><p className="mt-6 max-w-[430px] text-sm leading-7 text-[#b6b9b2]">Open to operations and project roles, consulting engagements, training and business setup projects.</p></div><div className="flex flex-col items-start gap-4"><a className="button-dark !bg-[#e4e8e3] !text-[#20221f]" href="https://www.linkedin.com/in/shedrackebete01/" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a><a className="text-sm text-[#c5cbc4] underline underline-offset-4" href="https://github.com/sheddzy">GitHub profile ↗</a><a className="text-sm text-[#c5cbc4] underline underline-offset-4" href="mailto:info@optiflowops.online">Email ↗</a></div></div><div className="mt-20 flex flex-col justify-between gap-3 border-t border-[#454842] pt-6 text-xs text-[#a4a89f] sm:flex-row"><span>© {new Date().getFullYear()} Shedrack Ebete</span><a href="/admin" className="hover:text-white">Portfolio admin</a></div></div></footer>
-</main>}
+type WorkItem = { id: string; name: string; type: string; description: string; url?: string; status?: string };
+const workItems = portfolioData.workItems as WorkItem[];
+
+export default function Home() {
+  return <main>
+    <div className="announcement"><span>Operations · Projects · Business systems</span><a href="#contact">Available for selected engagements ↗</a></div>
+    <header className="site-header">
+      <div className="container header-inner">
+        <Link href="#home" className="wordmark">Shedrack Ebete<span>.</span></Link>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <a href="#about">About</a><a href="#expertise">Services</a><a href="#projects">Selected work</a>
+          <Link href="/it-projects">IT projects</Link><a href="#training">Training</a>
+        </nav>
+        <a href="#contact" className="button-primary header-cta">Let’s talk <span>↗</span></a>
+        <details className="mobile-menu"><summary aria-label="Open navigation">Menu</summary><div className="mobile-menu-panel"><a href="#about">About</a><a href="#expertise">Services</a><a href="#projects">Selected work</a><Link href="/it-projects">IT projects</Link><a href="#training">Training</a><a href="#contact">Contact</a></div></details>
+      </div>
+    </header>
+
+    <section id="home" className="hero">
+      {portfolioData.profileImage && <img className="hero-photo" src={portfolioData.profileImage} alt="Shedrack Ebete" />}
+      <div className="hero-shade" />
+      <div className="hero-copy">
+        <p className="hero-kicker">Operations · Projects · People · Systems</p>
+        <h1>I turn business complexity into <em>organised execution.</em></h1>
+        <p className="hero-intro">I help organisations bring clarity to their operations, coordinate meaningful work and build systems that make good execution repeatable.</p>
+        <div className="hero-actions"><a className="button-primary" href="#projects">Explore selected work <span>↗</span></a><a className="button-light" href="#contact">Start a conversation</a></div>
+      </div>
+      <div className="floating-note note-left"><span className="note-label">My focus</span><strong>People. Process. Progress.</strong><span>Practical systems for better work.</span></div>
+      <div className="floating-note note-right"><span className="note-label">How I work</span><strong>Make the work clear.</strong><span>Clarify ownership. Improve delivery.</span></div>
+      <div className="hero-index">LAGOS, NIGERIA <span>·</span> WORKING EVERYWHERE</div>
+    </section>
+
+    <section className="trust-strip"><div className="container trust-inner"><span className="eyebrow">Across disciplines</span><div className="trust-words"><span>Operations</span><span>Project delivery</span><span>Business systems</span><span>Digital products</span><span>Training</span></div></div></section>
+
+    <section id="about" className="section container about-section">
+      <div className="section-aside"><p className="eyebrow">01 / About</p><span className="aside-caption">A practical approach to better work</span></div>
+      <div className="section-main"><h2 className="display-heading">I work where people, processes and technology meet.</h2>
+        <div className="about-columns"><p>My work centres on making business operations easier to understand, manage and improve. I break complex priorities into clear processes, practical plans and accountable actions.</p><p>Alongside operations and project work, I contribute to digital product development and help businesses establish professional email and website foundations.</p></div>
+      </div>
+    </section>
+
+    <section id="expertise" className="section services-section"><div className="container">
+      <div className="section-heading-row"><div><p className="eyebrow">02 / Services</p><h2 className="section-heading">Where I can contribute.</h2></div><p className="section-deck">Practical support for organisations that need better structure, reliable delivery and useful digital foundations.</p></div>
+      <div className="service-grid">{services.map(([number, title, description]) => <article className="service-item" key={number}><span className="service-number">{number}</span><div><h3>{title}</h3><p>{description}</p></div><span className="service-arrow">↗</span></article>)}</div>
+    </div></section>
+
+    <section id="projects" className="section projects-section"><div className="container">
+      <div className="section-heading-row"><div><p className="eyebrow">03 / Selected work</p><h2 className="section-heading">Work with a purpose.</h2></div><p className="section-deck">A selection of business and product initiatives across operations, technology and service delivery.</p></div>
+      <div className="project-grid">{projects.map((project, index) => <article className="editorial-project" key={project.id}>
+        <Link href={`/projects/${project.id}`} className={`project-visual visual-${index % 3}`} aria-label={`Read ${project.name} case study`}>
+          {project.image ? <img src={project.image} alt={`${project.name} project preview`} /> : <div className="visual-type"><span>0{index + 1}</span><strong>{project.name}</strong><small>{project.type}</small></div>}
+          <span className="visual-open">↗</span>
+        </Link>
+        <div className="project-meta"><span>{project.type}</span><span>{project.status}</span></div>
+        <h3><Link href={`/projects/${project.id}`}>{project.name}</Link></h3>
+        <p>{project.description}</p>
+        <div className="project-links"><Link href={`/projects/${project.id}`}>Read the case study ↗</Link>{project.url && <a href={project.url} target="_blank" rel="noreferrer">Visit project ↗</a>}</div>
+      </article>)}</div>
+      {workItems.length > 0 && <div className="other-work"><p className="eyebrow">More work</p>{workItems.map(item => <article key={item.id}><div><h3>{item.name}</h3><p>{item.description}</p></div><span>{item.status || item.type}</span>{item.url && <a href={item.url} target="_blank" rel="noreferrer">View ↗</a>}</article>)}</div>}
+      <div className="it-callout"><div><p className="eyebrow">Technology portfolio</p><h3>See the systems behind the work.</h3><p>Explore selected software products, business platforms and technology initiatives.</p></div><Link href="/it-projects" className="button-outline">Explore IT projects ↗</Link></div>
+    </div></section>
+
+    <section id="websites" className="section container websites-section"><div className="section-heading-row"><div><p className="eyebrow">04 / Digital presence</p><h2 className="section-heading">Websites & platforms.</h2></div><p className="section-deck">Selected digital platforms and business websites, including their purpose and current stage.</p></div>
+      <div className="website-list">{websites.map(site => <article key={site.id}><div><span className="eyebrow">{site.organisation}</span><h3>{site.name}</h3></div><p>{site.scope}</p><span className="website-status">{site.status}</span><a href={site.url} target="_blank" rel="noreferrer">Visit website ↗</a></article>)}</div>
+    </section>
+
+    <section id="training" className="section training-section"><div className="container training-layout"><div><p className="eyebrow">05 / Training & facilitation</p><h2 className="section-heading">Helping people work with greater impact.</h2><p className="section-deck">I translate workplace expectations into practical behaviours, clearer execution and stronger ownership.</p></div><div className="training-list">{training.map(item => <article key={item.id}><div><span>{item.detail}</span><h3>{item.organisation}</h3></div><p>{item.title}</p></article>)}</div></div></section>
+
+    <section id="approach" className="feature-band"><div className="feature-art"><div className="art-frame frame-one"/><div className="art-frame frame-two"/><div className="art-caption">Clarity creates momentum.</div></div><div className="feature-copy"><p className="eyebrow">06 / My approach</p><h2>Clear thinking. Organised work. Accountable delivery.</h2><p>I bring structure to day-to-day operations, help teams understand priorities and build processes that can be followed, measured and improved. Understand the work. Clarify ownership. Establish a workable system. Follow through.</p><a href="#contact" className="feature-link">Let’s discuss your next project ↗</a></div></section>
+
+    <section className="atmosphere-band"><div className="container atmosphere-inner"><div><p className="eyebrow">Good work is built deliberately.</p><h2>Better systems make room for better work.</h2></div><a className="button-primary" href="#contact">Work with me ↗</a></div></section>
+
+    <footer id="contact" className="site-footer"><div className="container"><p className="eyebrow">07 / Contact</p><div className="footer-main"><div><h2>Let’s make work work better.</h2><p>Open to operations and project roles, consulting engagements, training and business setup projects.</p></div><div className="footer-actions"><a className="button-light" href="mailto:hire.shedrackebete@gmail.com">Send an email ↗</a><a href="https://www.linkedin.com/in/shedrackebete01/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/sheddzy" target="_blank" rel="noreferrer">GitHub ↗</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Shedrack Ebete</span><span>Operations · Projects · Business systems</span><Link href="/admin">Portfolio admin</Link></div></div></footer>
+  </main>;
+}
