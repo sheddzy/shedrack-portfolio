@@ -23,11 +23,11 @@ export default function Home() {
       <div className="container header-inner">
         <Link href="#home" className="wordmark">Shedrack Ebete<span>.</span></Link>
         <nav className="desktop-nav" aria-label="Main navigation">
-          <a href="#about">About</a><a href="#expertise">Services</a><a href="#projects">Selected work</a>
+          <a href="#about">About</a><a href="#expertise">Services</a><a href="#consultations">Consultations</a><a href="#projects">Selected work</a>
           <Link href="/it-projects">IT projects</Link><a href="#training">Training</a>
         </nav>
         <a href="#contact" className="button-primary header-cta">Let’s talk <span>↗</span></a>
-        <details className="mobile-menu"><summary aria-label="Open navigation">Menu</summary><div className="mobile-menu-panel"><a href="#about">About</a><a href="#expertise">Services</a><a href="#projects">Selected work</a><Link href="/it-projects">IT projects</Link><a href="#training">Training</a><a href="#contact">Contact</a></div></details>
+        <details className="mobile-menu"><summary aria-label="Open navigation">Menu</summary><div className="mobile-menu-panel"><a href="#about">About</a><a href="#expertise">Services</a><a href="#consultations">Consultations</a><a href="#projects">Selected work</a><Link href="/it-projects">IT projects</Link><a href="#training">Training</a><a href="#contact">Contact</a></div></details>
       </div>
     </header>
 
@@ -59,6 +59,20 @@ export default function Home() {
       <div className="service-grid">{services.map(([number, title, description]) => <article className="service-item" key={number}><span className="service-number">{number}</span><div><h3>{title}</h3><p>{description}</p></div><span className="service-arrow">↗</span></article>)}</div>
     </div></section>
 
+    <section id="consultations" className="section consultations-section"><div className="container">
+      <div className="section-heading-row"><div><p className="eyebrow">03 / Consultation</p><h2 className="section-heading">Clarity for the work ahead.</h2></div><p className="section-deck">Practical, focused guidance for businesses and teams. Bring a challenge, an idea or a system that needs to work better.</p></div>
+      <div className="consultation-intro"><p>Consultation is available across all the services listed here. We can work through a specific challenge, review your current setup, or define a practical implementation plan based on your organisation’s needs.</p><a className="button-primary" href="mailto:hire@shedrackebete.online?subject=Consultation%20enquiry">Discuss a consultation ↗</a></div>
+      <div className="consultation-grid">
+        <article><span>01</span><div><h3>Operations & process improvement</h3><p>Workflow reviews, SOP development, role clarity, accountability structures and operational routines.</p></div></article>
+        <article><span>02</span><div><h3>Project & delivery management</h3><p>Project planning, coordination, delivery tracking, stakeholder alignment and execution support.</p></div></article>
+        <article><span>03</span><div><h3>HR & people operations</h3><p>Employee administration, onboarding, team processes, performance routines and people operations support.</p></div></article>
+        <article><span>04</span><div><h3>Business systems & automation</h3><p>Business workflow design, tool selection, process automation and practical systems implementation.</p></div></article>
+        <article><span>05</span><div><h3>Digital platforms & business technology</h3><p>Advisory on websites, CRM and ERP platforms, digital product requirements and implementation planning.</p></div></article>
+        <article><span>06</span><div><h3>Business setup & digital foundations</h3><p>Professional email, website setup, domain connection, hosting and essential digital infrastructure.</p></div></article>
+      </div>
+      <p className="consultation-note">Engagements can be scoped as a focused advisory session or broader project support. Scope, deliverables and fees are agreed before work begins.</p>
+    </div></section>
+
     <section id="projects" className="section projects-section"><div className="container">
       <div className="section-heading-row"><div><p className="eyebrow">03 / Selected work</p><h2 className="section-heading">Work with a purpose.</h2></div><p className="section-deck">A selection of business and product initiatives across operations, technology and service delivery.</p></div>
       <div className="project-grid">{projects.map((project, index) => <article className="editorial-project" key={project.id}>
@@ -85,6 +99,6 @@ export default function Home() {
 
     <section className="atmosphere-band"><div className="container atmosphere-inner"><div><p className="eyebrow">Good work is built deliberately.</p><h2>Better systems make room for better work.</h2></div><a className="button-primary" href="#contact">Work with me ↗</a></div></section>
 
-    <footer id="contact" className="site-footer"><div className="container"><p className="eyebrow">07 / Contact</p><div className="footer-main"><div><h2>Let’s make work work better.</h2><p>Open to operations and project roles, consulting engagements, training and business setup projects.</p></div><div className="footer-actions"><a className="button-light" href="mailto:hire.shedrackebete@gmail.com">Send an email ↗</a><a href="https://www.linkedin.com/in/shedrackebete01/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/sheddzy" target="_blank" rel="noreferrer">GitHub ↗</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Shedrack Ebete</span><span>Operations · Projects · Business systems</span><Link href="/admin">Portfolio admin</Link></div></div></footer>
+    <footer id="contact" className="site-footer"><div className="container"><p className="eyebrow">07 / Contact</p><div className="footer-main"><div><h2>Let’s make work work better.</h2><p>Open to operations and project roles, consulting engagements, training and business setup projects.</p></div><div className="footer-actions"><a className="button-light" href="mailto:hire@shedrackebete.online">Send an email ↗</a><a href="https://www.linkedin.com/in/shedrackebete01/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/sheddzy" target="_blank" rel="noreferrer">GitHub ↗</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Shedrack Ebete</span><span>Operations · Projects · Business systems</span><Link href="/admin">Portfolio admin</Link></div></div></footer>
   </main>;
 }
