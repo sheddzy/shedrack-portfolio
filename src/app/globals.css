@@ -207,3 +207,19 @@ button, input, textarea { font: inherit; }
 .project-art { min-height: 250px; display: flex; align-items: center; justify-content: center; padding: 28px; position: relative; overflow: hidden; }
 .project-art img { max-height: 100px; max-width: 75%; object-fit: contain; }
 .project-art span { position: relative; z-index: 1; font-size: clamp(28px, 4vw, 48px); letter-spacing: -.06em; }
+
+
+/* Consultation services — aligned with the Design.md editorial system. */
+.consultations-section { background: var(--color-warm-parchment); }
+.consultation-intro { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding: 24px 0 36px; border-top: 1px solid var(--color-soft-mist); }
+.consultation-intro p { max-width: 650px; margin: 0; color: var(--color-stone-gray); font-size: 16px; line-height: 1.7; }
+.consultation-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+.consultation-grid article { display: grid; grid-template-columns: 36px 1fr; gap: 16px; padding: 24px 0; border-top: 1px solid var(--color-soft-mist); }
+.consultation-grid article > span { color: var(--color-royal-violet); font-size: 12px; }
+.consultation-grid h3 { margin: 0; color: var(--color-ink-charcoal); font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+.consultation-grid p { max-width: 460px; margin: 8px 0 0; color: var(--color-stone-gray); font-size: 14px; line-height: 1.6; }
+.consultation-note { margin: 24px 0 0; padding: 16px; border: 1px solid var(--color-soft-mist); border-radius: 16px; background: var(--color-paper-white); color: var(--color-stone-gray); font-size: 13px; line-height: 1.6; }
+@media (max-width: 700px) {
+  .consultation-intro { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .consultation-grid { grid-template-columns: 1fr; }
+}
