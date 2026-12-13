@@ -307,3 +307,18 @@ button, input, textarea { font: inherit; }
 @media(max-width:700px){.ops-workflow{padding:1.5rem .7rem 1.1rem}.ops-flow-track{display:none}.ops-flow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem .6rem}.ops-flow-node{width:3rem;height:3rem;border-radius:.9rem;margin-bottom:.7rem}.ops-flow-icon{font-size:1.25rem}.ops-flow-number{width:1rem;height:1rem;font-size:.48rem}.ops-flow-step h3{font-size:.75rem}.ops-flow-step p{font-size:.61rem}.ops-flow-result{font-size:.5rem;letter-spacing:.1em;margin-top:1.4rem}.ops-tool-cloud{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ops-tool-card{min-height:106px;padding:13px 6px}.ops-tool-logo{width:34px;height:34px}.ops-tool-name{font-size:10px}}
 @media(max-width:420px){.ops-tool-cloud{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.ops-flow-track:before,.ops-flow-track span,.ops-flow-step,.ops-result-dot,.ops-tool-card{animation:none!important}.ops-tool-card:hover{transform:none}}
+
+
+/* Keep filled CTA labels white, including case-study actions */
+.button-primary,
+.button-primary:link,
+.button-primary:visited,
+.button-primary:hover,
+.button-primary:focus-visible,
+.button-dark,
+.button-dark:link,
+.button-dark:visited,
+.button-dark:hover,
+.button-dark:focus-visible {
+  color: #fff !important;
+}
