@@ -1,6 +1,7 @@
 import portfolioData from "@/data/portfolio.json";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand";
+import { OperationsWorkflow, OperationsToolCloud } from "@/components/operations-visuals";
 
 const services = [
   ["01", "Operations management", "Process improvement, SOPs, workflow design and operational routines."],
@@ -87,16 +88,26 @@ export default function Home() {
         <div className="project-links"><Link href={`/projects/${project.id}`}>Read the case study ↗</Link>{project.url && <a href={project.url} target="_blank" rel="noreferrer">Visit project ↗</a>}</div>
       </article>)}</div>
       {workItems.length > 0 && <div className="other-work"><p className="eyebrow">More work</p>{workItems.map(item => <article key={item.id}><div><h3>{item.name}</h3><p>{item.description}</p></div><span>{item.status || item.type}</span>{item.url && <a href={item.url} target="_blank" rel="noreferrer">View ↗</a>}</article>)}</div>}
-      <div className="it-callout"><div><p className="eyebrow">Technology portfolio</p><h3>See the systems behind the work.</h3><p>Explore selected software products, business platforms and technology initiatives.</p></div><Link href="/it-projects" className="button-outline" href="https://portfolio.shedrackebete.online" target="_blank" rel="noreferrer">Explore IT projects ↗</a></div>
+      <div className="it-callout"><div><p className="eyebrow">Technology portfolio</p><h3>See the systems behind the work.</h3><p>Explore selected software products, business platforms and technology initiatives.</p></div><a href="https://portfolio.shedrackebete.online" className="button-outline" target="_blank" rel="noreferrer">Explore IT projects ↗</a></div>
     </div></section>
 
     <section id="websites" className="section container websites-section"><div className="section-heading-row"><div><p className="eyebrow">04 / Digital presence</p><h2 className="section-heading">Websites & platforms.</h2></div><p className="section-deck">Selected digital platforms and business websites, including their purpose and current stage.</p></div>
       <div className="website-list">{websites.map(site => <article key={site.id}><div><span className="eyebrow">{site.organisation}</span><h3>{site.name}</h3></div><p>{site.scope}</p><span className="website-status">{site.status}</span><a href={site.url} target="_blank" rel="noreferrer">Visit website ↗</a></article>)}</div>
     </section>
 
+    <section id="tools" className="section tools-section">
+      <div className="container">
+        <div className="section-heading-row">
+          <div><p className="eyebrow">05 / Tools & platforms</p><h2 className="section-heading">The tools behind the work.</h2></div>
+          <p className="section-deck">A practical toolkit for organising work, managing projects and building better business systems.</p>
+        </div>
+        <OperationsToolCloud />
+      </div>
+    </section>
+
     <section id="training" className="section training-section"><div className="container training-layout"><div><p className="eyebrow">05 / Training & facilitation</p><h2 className="section-heading">Helping people work with greater impact.</h2><p className="section-deck">I translate workplace expectations into practical behaviours, clearer execution and stronger ownership.</p></div><div className="training-list">{training.map(item => <article key={item.id}><div><span>{item.detail}</span><h3>{item.organisation}</h3></div><p>{item.title}</p></article>)}</div></div></section>
 
-    <section id="approach" className="feature-band"><div className="feature-art"><div className="art-frame frame-one"/><div className="art-frame frame-two"/><div className="art-caption">Clarity creates momentum.</div></div><div className="feature-copy"><p className="eyebrow">06 / My approach</p><h2>Clear thinking. Organised work. Accountable delivery.</h2><p>I bring structure to day-to-day operations, help teams understand priorities and build processes that can be followed, measured and improved. Understand the work. Clarify ownership. Establish a workable system. Follow through.</p><a href="#contact" className="feature-link">Let’s discuss your next project ↗</a></div></section>
+    <section id="approach" className="feature-band"><div className="feature-art"><OperationsWorkflow /></div><div className="feature-copy"><p className="eyebrow">06 / My approach</p><h2>Start with the problem. Build a better way to work.</h2><p>I understand the work, map the process, clarify ownership and organise delivery. Then I help make the system easier to follow, measure and improve.</p><a href="#contact" className="feature-link">Let’s discuss your next project ↗</a></div></section>
 
     <section className="atmosphere-band"><div className="container atmosphere-inner"><div><p className="eyebrow">Good work is built deliberately.</p><h2>Better systems make room for better work.</h2></div><a className="button-primary" href="#contact">Work with me ↗</a></div></section>
 
