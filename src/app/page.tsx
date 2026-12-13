@@ -1,5 +1,6 @@
 import portfolioData from "@/data/portfolio.json";
 import Link from "next/link";
+import { BrandLogo } from "@/components/brand";
 
 const services = [
   ["01", "Operations management", "Process improvement, SOPs, workflow design and operational routines."],
@@ -21,7 +22,7 @@ export default function Home() {
     <div className="announcement"><span>Operations · Projects · Business systems</span><a href="#contact">Available for selected engagements ↗</a></div>
     <header className="site-header">
       <div className="container header-inner">
-        <Link href="#home" className="wordmark">Shedrack Ebete<span>.</span></Link>
+        <Link href="#home" aria-label="Shedrack Ebete home"><BrandLogo /></Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#about">About</a><a href="#expertise">Services</a><a href="#consultations">Consultations</a><a href="#projects">Selected work</a>
           <Link href="/it-projects">IT projects</Link><a href="#training">Training</a>
