@@ -46,13 +46,9 @@ export function OperationsToolCloud() {
   return (
     <div className="ops-tool-cloud" aria-label="Tools and platforms">
       {tools.map((tool, index) => (
-        <a
+        <div
           className="ops-tool-card"
-          href={`https://www.google.com/search?q=${encodeURIComponent(tool.name + " official website")}`}
-          target="_blank"
-          rel="noreferrer"
           key={tool.slug}
-          style={{ ["--tool-delay" as string]: `${index * 0.12}s` }}
           aria-label={tool.name}
           title={tool.name}
         >
@@ -60,7 +56,7 @@ export function OperationsToolCloud() {
             <img src={`https://cdn.simpleicons.org/${tool.slug}/${tool.color}`} alt="" loading="lazy" />
           </span>
           <span className="ops-tool-name">{tool.name}</span>
-        </a>
+        </div>
       ))}
     </div>
   );
