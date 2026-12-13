@@ -252,3 +252,6 @@ button, input, textarea { font: inherit; }
 .service-item:hover,.consultation-grid article:hover{transform:translateX(7px)}
 .site-header{transition:background .35s ease,box-shadow .35s ease}
 @media(prefers-reduced-motion:reduce){.motion-pending{opacity:1;transform:none;filter:none;transition:none}.brand-loader,.brand-loader-mark,.brand-loader-track span{animation:none}.editorial-project,.service-item,.consultation-grid article{transition:none}}
+
+.brand-loader-mark .brand-symbol{clip-path:inset(0 100% 0 0);animation:brand-draw 1.15s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes brand-draw{to{clip-path:inset(0 0 0 0)}}
