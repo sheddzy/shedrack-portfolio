@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { BrandLoader } from "@/components/brand";
+import { ScrollMotion } from "@/components/scroll-motion";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shedrackebete.online"),
@@ -13,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body><BrandLoader /><ScrollMotion />{children}</body></html>;
 }
