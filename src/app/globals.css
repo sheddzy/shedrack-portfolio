@@ -255,3 +255,5 @@ button, input, textarea { font: inherit; }
 
 .brand-loader-mark .brand-symbol{clip-path:inset(0 100% 0 0);animation:brand-draw 1.15s cubic-bezier(.65,0,.35,1) forwards}
 @keyframes brand-draw{to{clip-path:inset(0 0 0 0)}}
+
+@media(prefers-reduced-motion:reduce){.brand-loader-mark .brand-symbol{animation:none;clip-path:none}}
