@@ -1,5 +1,6 @@
 import Link from "next/link";
 import portfolioData from "@/data/portfolio.json";
+import { BrandLogo } from "@/components/brand";
 
 type Project = {
   id: string; name: string; type: string; description: string; url?: string;
@@ -17,7 +18,7 @@ const disciplines = [
 export default function ITProjectsPage() {
   return <main>
     <header className="container flex h-[82px] items-center justify-between border-b border-[var(--line)]">
-      <Link href="/" className="text-[15px] font-semibold tracking-[-.04em]">Shedrack Ebete<span className="text-[var(--blue)]">.</span></Link>
+      <Link href="/" aria-label="Shedrack Ebete home"><BrandLogo /></Link>
       <nav className="flex items-center gap-6 text-xs"><Link href="/#projects">Selected work</Link><Link href="/#contact" className="underline underline-offset-4">Contact</Link></nav>
     </header>
     <section className="container grid gap-12 py-20 md:grid-cols-[1.15fr_.85fr] md:items-end md:py-28">
