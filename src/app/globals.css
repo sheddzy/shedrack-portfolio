@@ -277,3 +277,32 @@ button, input, textarea { font: inherit; }
 @keyframes brand-mark-breathe{from{opacity:.68;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
 @keyframes brand-loader-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){.brand-loader-mark,.brand-loader-track span{animation:none}.brand-loader{animation:none}}
+
+
+/* Animated operations workflow — matching the technical portfolio's connected diagram language */
+.ops-workflow{position:relative;width:100%;max-width:760px;margin:auto;padding:2.4rem 1.5rem 1.6rem;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:linear-gradient(140deg,rgba(255,255,255,.13),rgba(255,255,255,.025));overflow:hidden;isolation:isolate}
+.ops-workflow:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 12% 18%,rgba(212,199,255,.2),transparent 35%),radial-gradient(circle at 90% 88%,rgba(113,76,182,.22),transparent 38%)}
+.ops-flow-track{position:absolute;left:12%;right:12%;top:4.25rem;height:1px;background:rgba(255,255,255,.25)}
+.ops-flow-track:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--color-lilac-mist),rgba(212,199,255,.18));transform-origin:left;animation:ops-track-grow 1.7s cubic-bezier(.2,.7,.2,1) both}
+.ops-flow-track span{position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 15px 4px rgba(212,199,255,.8);animation:ops-flow-travel 4.6s linear infinite}
+.ops-flow-grid{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem}
+.ops-flow-step{min-width:0;text-align:center;animation:ops-step-in .65s both;animation-delay:calc(var(--step-index,0) * .12s)}
+.ops-flow-step:nth-child(2){animation-delay:.12s}.ops-flow-step:nth-child(3){animation-delay:.24s}.ops-flow-step:nth-child(4){animation-delay:.36s}
+.ops-flow-node{position:relative;display:grid;place-items:center;width:3.8rem;height:3.8rem;margin:0 auto 1rem;border:1px solid rgba(255,255,255,.56);border-radius:1.15rem;background:linear-gradient(145deg,#714cb6,#421d24);color:white;box-shadow:0 9px 26px rgba(0,0,0,.16);transition:transform .3s ease,background .3s ease,box-shadow .3s ease}
+.ops-flow-step:hover .ops-flow-node{transform:translateY(-5px) scale(1.04);background:var(--color-lilac-mist);color:var(--color-midnight-wine);box-shadow:0 12px 30px rgba(0,0,0,.22)}
+.ops-flow-icon{font-size:1.55rem;line-height:1}.ops-flow-number{position:absolute;top:-.4rem;right:-.35rem;display:grid;place-items:center;width:1.25rem;height:1.25rem;border-radius:50%;background:#fff;color:var(--color-midnight-wine);font-size:.55rem;font-weight:800}
+.ops-flow-step h3{font-size:.86rem;font-weight:750;letter-spacing:-.025em;color:#fff}.ops-flow-step p{margin-top:.3rem;font-size:.67rem;line-height:1.4;color:rgba(255,255,255,.72)}
+.ops-flow-result{display:flex;align-items:center;justify-content:center;gap:.65rem;margin-top:2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.18);font-size:.6rem;font-weight:800;letter-spacing:.15em;color:rgba(255,255,255,.86)}
+.ops-result-dot{width:.48rem;height:.48rem;border-radius:50%;background:var(--color-lilac-mist);box-shadow:0 0 13px rgba(212,199,255,.8);animation:ops-result-pulse 2.2s ease-in-out infinite}
+@keyframes ops-track-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes ops-flow-travel{0%{left:0}100%{left:100%}}@keyframes ops-step-in{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes ops-result-pulse{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+/* Operations tool logos with restrained floating motion */
+.tools-section{background:var(--color-paper-white)}
+.ops-tool-cloud{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.ops-tool-card{--tool-delay:0s;display:flex;min-height:124px;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px 10px;border:1px solid var(--color-soft-mist);border-radius:17px;background:#fff;text-align:center;animation:ops-tool-float 5.2s ease-in-out infinite;animation-delay:var(--tool-delay);transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.ops-tool-card:hover{animation-play-state:paused;transform:translateY(-7px) scale(1.035);border-color:rgba(113,76,182,.48);background:#fbf9ff;box-shadow:0 14px 34px rgba(66,29,36,.08)}
+.ops-tool-logo{display:grid;place-items:center;width:42px;height:42px}.ops-tool-logo img{display:block;width:100%;height:100%;object-fit:contain}.ops-tool-name{font-size:12px;font-weight:650;color:var(--color-ink-charcoal)}
+@keyframes ops-tool-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@media(max-width:1000px){.ops-tool-cloud{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:700px){.ops-workflow{padding:1.5rem .7rem 1.1rem}.ops-flow-track{display:none}.ops-flow-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.35rem .6rem}.ops-flow-node{width:3rem;height:3rem;border-radius:.9rem;margin-bottom:.7rem}.ops-flow-icon{font-size:1.25rem}.ops-flow-number{width:1rem;height:1rem;font-size:.48rem}.ops-flow-step h3{font-size:.75rem}.ops-flow-step p{font-size:.61rem}.ops-flow-result{font-size:.5rem;letter-spacing:.1em;margin-top:1.4rem}.ops-tool-cloud{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.ops-tool-card{min-height:106px;padding:13px 6px}.ops-tool-logo{width:34px;height:34px}.ops-tool-name{font-size:10px}}
+@media(max-width:420px){.ops-tool-cloud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ops-flow-track:before,.ops-flow-track span,.ops-flow-step,.ops-result-dot,.ops-tool-card{animation:none!important}.ops-tool-card:hover{transform:none}}
