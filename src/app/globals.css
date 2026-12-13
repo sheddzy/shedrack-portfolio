@@ -257,3 +257,23 @@ button, input, textarea { font: inherit; }
 @keyframes brand-draw{to{clip-path:inset(0 0 0 0)}}
 
 @media(prefers-reduced-motion:reduce){.brand-loader-mark .brand-symbol{animation:none;clip-path:none}}
+
+
+/* Official Shedrack Ebete identity */
+.brand-lockup{display:inline-flex;align-items:center;gap:10px;color:inherit}
+.brand-monogram{display:inline-flex;align-items:baseline;font-size:25px;font-weight:850;letter-spacing:-.105em;line-height:1;color:inherit}
+.brand-monogram span{color:#1685ff;letter-spacing:-.08em}
+.brand-name{font-size:14px;font-weight:800;letter-spacing:-.055em;white-space:nowrap}
+.brand-name strong{color:#1685ff}
+.brand-light{color:#fff}
+.brand-compact .brand-monogram{font-size:clamp(76px,12vw,112px);letter-spacing:-.12em}
+.brand-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#05070b;color:#fff;animation:brand-loader-exit .42s ease 1.12s forwards}
+.brand-loader-inner{display:flex;flex-direction:column;align-items:center;gap:20px}
+.brand-loader-mark{transform-origin:center;animation:brand-mark-breathe 1s ease-in-out infinite alternate}
+.brand-loader-track{width:156px;height:2px;background:rgba(255,255,255,.16);overflow:hidden}
+.brand-loader-track span{display:block;width:42%;height:100%;background:linear-gradient(90deg,#0758e8,#159cff);transform-origin:left;animation:brand-progress 1.05s cubic-bezier(.65,0,.35,1) infinite}
+.brand-loader-label{font-size:9px;letter-spacing:.34em;color:rgba(255,255,255,.62)}
+@keyframes brand-progress{0%{transform:translateX(-110%)}100%{transform:translateX(360%)}}
+@keyframes brand-mark-breathe{from{opacity:.68;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+@keyframes brand-loader-exit{to{opacity:0;visibility:hidden;pointer-events:none}}
+@media(prefers-reduced-motion:reduce){.brand-loader-mark,.brand-loader-track span{animation:none}.brand-loader{animation:none}}
