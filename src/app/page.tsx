@@ -87,7 +87,7 @@ export default function Home() {
         <div className="project-links"><Link href={`/projects/${project.id}`}>Read the case study ↗</Link>{project.url && <a href={project.url} target="_blank" rel="noreferrer">Visit project ↗</a>}</div>
       </article>)}</div>
       {workItems.length > 0 && <div className="other-work"><p className="eyebrow">More work</p>{workItems.map(item => <article key={item.id}><div><h3>{item.name}</h3><p>{item.description}</p></div><span>{item.status || item.type}</span>{item.url && <a href={item.url} target="_blank" rel="noreferrer">View ↗</a>}</article>)}</div>}
-      <div className="it-callout"><div><p className="eyebrow">Technology portfolio</p><h3>See the systems behind the work.</h3><p>Explore selected software products, business platforms and technology initiatives.</p></div><Link href="/it-projects" className="button-outline">Explore IT projects ↗</Link></div>
+      <div className="it-callout"><div><p className="eyebrow">Technology portfolio</p><h3>See the systems behind the work.</h3><p>Explore selected software products, business platforms and technology initiatives.</p></div><Link href="/it-projects" className="button-outline" href="https://portfolio.shedrackebete.online" target="_blank" rel="noreferrer">Explore IT projects ↗</a></div>
     </div></section>
 
     <section id="websites" className="section container websites-section"><div className="section-heading-row"><div><p className="eyebrow">04 / Digital presence</p><h2 className="section-heading">Websites & platforms.</h2></div><p className="section-deck">Selected digital platforms and business websites, including their purpose and current stage.</p></div>
