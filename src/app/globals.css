@@ -299,6 +299,7 @@ button, input, textarea { font: inherit; }
 .tools-section{background:var(--color-paper-white)}
 .ops-tool-cloud{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .ops-tool-card{--tool-delay:0s;display:flex;min-height:124px;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px 10px;border:1px solid var(--color-soft-mist);border-radius:17px;background:#fff;text-align:center;animation:ops-tool-float 5.2s ease-in-out infinite;animation-delay:var(--tool-delay);transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.ops-tool-card:nth-child(3n+2){animation-delay:-1.1s}.ops-tool-card:nth-child(4n){animation-delay:-2.3s}.ops-tool-card:nth-child(5n){animation-delay:-3.2s}
 .ops-tool-card:hover{animation-play-state:paused;transform:translateY(-7px) scale(1.035);border-color:rgba(113,76,182,.48);background:#fbf9ff;box-shadow:0 14px 34px rgba(66,29,36,.08)}
 .ops-tool-logo{display:grid;place-items:center;width:42px;height:42px}.ops-tool-logo img{display:block;width:100%;height:100%;object-fit:contain}.ops-tool-name{font-size:12px;font-weight:650;color:var(--color-ink-charcoal)}
 @keyframes ops-tool-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
