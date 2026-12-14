@@ -134,7 +134,7 @@ export default function AdminCommandCentre() {
   );
 
   return (
-    <main className={`min-h-screen ${shell}`}>
+    <main className={`min-h-screen ${shell} admin-command-centre admin-theme-${theme}`}>
       <div className="flex min-h-screen">
         <aside className="hidden w-[258px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--panel)] px-5 py-6 lg:flex">
           <div className="px-2"><BrandLogo light={theme === "dark"} /></div><p className="mt-2 px-2 text-[9px] tracking-[.16em] text-[var(--muted)]">PORTFOLIO COMMAND CENTRE</p>
