@@ -8,7 +8,10 @@ import { ArrowLeft, ArrowUpRight, FileText, Sparkles, UploadCloud, WandSparkles,
 
 type Site = "operations" | "ai";
 
-export default function ContentStudio() {\n  const access = useAdminAccess();\n  const { theme, toggleTheme } = useAdminTheme();\n  useEffect(() => { if (access.ready && !access.authenticated) window.location.replace("/admin"); }, [access.ready, access.authenticated]);
+export default function ContentStudio() {
+  const access = useAdminAccess();
+  const { theme, toggleTheme } = useAdminTheme();
+  useEffect(() => { if (access.ready && !access.authenticated) window.location.replace("/admin"); }, [access.ready, access.authenticated]);
   const [site, setSite] = useState<Site>("ai");
   const [brief, setBrief] = useState("");
   const [draft, setDraft] = useState("");
