@@ -14,7 +14,7 @@ export default function ContentStudio() {
   useEffect(() => { if (access.ready && !access.authenticated) window.location.replace("/admin"); }, [access.ready, access.authenticated]);
   const [site, setSite] = useState<Site>("ai");
   const [brief, setBrief] = useState("");
-  const [draft, setDraft] = useState("");
+  const [draft, setDraft] = useState<Record<string, any> | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
@@ -40,16 +40,16 @@ export default function ContentStudio() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Generation failed.");
-      setDraft(JSON.stringify(data.draft, null, 2));
-      setNotice("Draft generated. Review and edit the JSON before sending it to the workspace. It is not published.");
+      setDraft(data.draft);
+      setNotice("Draft generated. Review the structured fields before sending the draft to the workspace. It is not published.");
     } catch (e) { setError(e instanceof Error ? e.message : "Generation failed."); }
     finally { setBusy(false); }
   }
 
   function sendToWorkspace() {
     try {
-      const entry = JSON.parse(draft);
-      if (!entry.name) throw new Error("The draft needs a project name.");
+      const entry = draft;
+      if (!entry?.name) throw new Error("The draft needs a project name.");
       window.sessionStorage.setItem("portfolio-generated-draft", JSON.stringify({ site, entry }));
       window.location.href = `/admin/workspace?site=${site}&draft=1`;
     } catch (e) { setError(e instanceof Error ? e.message : "Draft JSON is invalid."); }
@@ -74,7 +74,7 @@ export default function ContentStudio() {
 
           <section className="rounded-2xl border border-[#263242] bg-[#101621] p-5 sm:p-6">
             <div className="flex items-center justify-between gap-3"><div><p className="text-[10px] font-bold tracking-[.16em] text-[#8491a3]">GENERATED CONTENT</p><h2 className="mt-2 text-lg font-semibold">Review your draft</h2></div><span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-3 py-1.5 text-[9px] text-amber-300">Unpublished</span></div>
-            {draft ? <textarea value={draft} onChange={e=>setDraft(e.target.value)} spellCheck={false} className="mt-5 min-h-[560px] w-full resize-y rounded-xl border border-[#263242] bg-[#0b111b] px-4 py-4 font-mono text-[11px] leading-6 text-[#c7d2e1] outline-none focus:border-[#8b7cff]"/> : <div className="mt-5 grid min-h-[560px] place-items-center rounded-xl border border-dashed border-[#263242] bg-[#0b111b] px-6 text-center"><div><FileText size={28} className="mx-auto text-[#59677a]"/><p className="mt-4 text-sm font-semibold text-[#b5c0ce]">Your structured draft will appear here.</p><p className="mt-2 max-w-xs text-xs leading-6 text-[#647184]">The editor will let you inspect and correct the generated fields before adding the draft to a portfolio workspace.</p></div></div>}
+            {draft ? <div className="mt-5 max-h-[680px] space-y-4 overflow-y-auto pr-1">{Object.entries(draft).filter(([key])=>!["id","published","accent"].includes(key)).map(([key,value])=>{const arrayField=Array.isArray(value);const longField=arrayField||["summary","problem","approach","role","note","description","purpose","solution","outcome","seoDescription"].includes(key);const label=key.replace(/([A-Z])/g," $1").replace(/^./,letter=>letter.toUpperCase());return <label key={key} className="block"><span className="mb-2 block text-[10px] font-semibold uppercase tracking-[.1em] text-[#8491a3]">{label}</span>{longField?<textarea value={arrayField?value.join("\n"):String(value??"")} onChange={e=>setDraft(previous=>previous?{...previous,[key]:arrayField?e.target.value.split("\n").filter(Boolean):e.target.value}:previous)} rows={arrayField?4:3} className="w-full rounded-xl border border-[#263242] bg-[#0b111b] px-3 py-3 text-xs leading-6 text-white outline-none focus:border-[#8b7cff]"/>:<input value={String(value??"")} onChange={e=>setDraft(previous=>previous?{...previous,[key]:e.target.value}:previous)} className="w-full rounded-xl border border-[#263242] bg-[#0b111b] px-3 py-3 text-xs text-white outline-none focus:border-[#8b7cff]"/>}</label>})}<p className="rounded-xl border border-amber-400/20 bg-amber-400/10 p-3 text-[10px] leading-5 text-amber-200">Draft status is locked to unpublished. Confirm facts, links, technologies and image references before saving.</p></div> : <div className="mt-5 grid min-h-[560px] place-items-center rounded-xl border border-dashed border-[#263242] bg-[#0b111b] px-6 text-center"><div><FileText size={28} className="mx-auto text-[#59677a]"/><p className="mt-4 text-sm font-semibold text-[#b5c0ce]">Your structured draft will appear here.</p><p className="mt-2 max-w-xs text-xs leading-6 text-[#647184]">Gemini will create editable fields for the case study. Review the facts before adding the draft to the selected portfolio.</p></div></div>}
             {error&&<p className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-300">{error}</p>}
             {notice&&<p className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 p-3 text-xs leading-5 text-emerald-300">{notice}</p>}
             <div className="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center"><p className="text-[10px] text-[#647184]">Nothing is saved or published until you send it to the editor.</p><button type="button" disabled={!draft} onClick={sendToWorkspace} className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1685ff] px-4 py-3 text-xs font-semibold text-white hover:bg-[#0874ec] disabled:opacity-40">Review in portfolio editor <ArrowUpRight size={14}/></button></div>
