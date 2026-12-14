@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   const response = NextResponse.json({ ok: true });
   response.cookies.set(adminCookie.name, createAdminToken(), {
     httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict",
-    path: "/", maxAge: adminCookie.maxAge
+    path: "/"
   });
   return response;
 }
