@@ -4,7 +4,6 @@ import { useCallback, useEffect, useState } from "react";
 
 export type AdminTheme = "dark" | "light";
 const THEME_KEY = "shedrack-admin-theme";
-const SESSION_KEY = "shedrack-admin-explicit-session";
 
 export function useAdminTheme() {
   const [theme, setTheme] = useState<AdminTheme>("dark");
@@ -26,15 +25,11 @@ export function useAdminAccess() {
   const [ready, setReady] = useState(false);
   const [authenticated, setAuthenticated] = useState(false);
   const verify = useCallback(async () => {
-    if (window.sessionStorage.getItem(SESSION_KEY) !== "1") {
-      setAuthenticated(false);
-      setReady(true);
-      return false;
-    }
     try {
+      // The httpOnly server cookie is the source of truth. Do not gate access
+      // on sessionStorage: that breaks the shared session in newly opened tabs.
       const response = await fetch("/api/admin/session", { cache: "no-store" });
       const ok = response.ok;
-      if (!ok) window.sessionStorage.removeItem(SESSION_KEY);
       setAuthenticated(ok);
       return ok;
     } catch {
@@ -44,12 +39,10 @@ export function useAdminAccess() {
   }, []);
   useEffect(() => { void verify(); }, [verify]);
   const markAuthenticated = useCallback(() => {
-    window.sessionStorage.setItem(SESSION_KEY, "1");
     setAuthenticated(true);
     setReady(true);
   }, []);
   const clearAuthentication = useCallback(() => {
-    window.sessionStorage.removeItem(SESSION_KEY);
     setAuthenticated(false);
     setReady(true);
   }, []);
