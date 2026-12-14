@@ -32,7 +32,7 @@ export default function ContentStudio() {
   }
 
   async function generate(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); if (!access.authenticated) { setError("Your admin session has expired. Sign in again."); return; } setBusy(true); setError(""); setNotice(""); setDraft("");
+    event.preventDefault(); if (!access.authenticated) { setError("Your admin session has expired. Sign in again."); return; } setBusy(true); setError(""); setNotice(""); setDraft(null);
     try {
       const response = await fetch("/api/admin/generate", {
         method: "POST", headers: { "Content-Type": "application/json" },
