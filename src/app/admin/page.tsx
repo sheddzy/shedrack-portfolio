@@ -112,7 +112,7 @@ export default function AdminCommandCentre() {
     : "bg-[#f3f5f8] text-[#101927] [--panel:#ffffff] [--panel2:#f7f9fc] [--line:#e3e8ef] [--muted:#718096] [--soft:#536174]";
 
   if (!authenticated) return (
-    <main className={`min-h-screen ${shell} grid place-items-center px-5 py-12`}>
+    <main className={`min-h-screen ${shell} admin-command-centre admin-theme-${theme} grid place-items-center px-5 py-12`}>
       <div className="w-full max-w-[960px] overflow-hidden rounded-[30px] border border-[var(--line)] bg-[var(--panel)] shadow-2xl md:grid md:grid-cols-[1.1fr_.9fr]">
         <div className="relative hidden min-h-[560px] flex-col justify-between overflow-hidden bg-[#0c1422] p-12 text-white md:flex">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-[#714CB6]/30 shadow-[0_0_120px_#714CB622]" />
