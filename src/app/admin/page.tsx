@@ -6,15 +6,15 @@ import { BrandLogo } from "@/components/brand";
 import { useAdminAccess, useAdminTheme } from "@/lib/admin-ui";
 import {
   ArrowUpRight, BarChart3, ChevronRight, ExternalLink, Eye, FileText, FolderKanban,
-  Globe2, LayoutGrid, LogOut, Moon, RefreshCw, ShieldCheck, Sparkles, Sun, WandSparkles
+  Globe2, LayoutGrid, LogOut, Moon, RefreshCw, ShieldCheck, Sparkles, Sun, WandSparkles, Menu, X, Settings2
 } from "lucide-react";
 
 type Site = "operations" | "ai";
 type Entry = Record<string, any>;
 type Content = Record<string, any>;
 const SITES: { id: Site; name: string; label: string; domain: string; repo: string; accent: string; description: string }[] = [
-  { id: "operations", name: "Operations portfolio", label: "OPERATIONS & SYSTEMS", domain: "shedrackebete.online", repo: "sheddzy/shedrack-portfolio", accent: "#1685ff", description: "Operations, projects, business systems and delivery." },
-  { id: "ai", name: "AI Engineering portfolio", label: "AI & SOFTWARE ENGINEERING", domain: "portfolio.shedrackebete.online", repo: "sheddzy/Portfolio", accent: "#8b7cff", description: "AI-enabled products, application development and software systems." }
+  { id: "operations", name: "Operations portfolio", label: "OPERATIONS & SYSTEMS", domain: "shedrackebete.online", repo: "sheddzy/shedrack-portfolio", accent: "#714CB6", description: "Operations, projects, business systems and delivery." },
+  { id: "ai", name: "AI Engineering portfolio", label: "AI & SOFTWARE ENGINEERING", domain: "portfolio.shedrackebete.online", repo: "sheddzy/Portfolio", accent: "#0C4243", description: "AI-enabled products, application development and software systems." }
 ];
 const list = (value: any): Entry[] => Array.isArray(value) ? value : [];
 const isPublished = (item: Entry) => item.published === true || /published|live/i.test(item.status || "");
@@ -27,6 +27,7 @@ export default function AdminCommandCentre() {
   const authenticated = access.authenticated;
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [error, setError] = useState("");
   const [content, setContent] = useState<Record<Site, Content>>({ operations: {}, ai: {} });
   const [lastSynced, setLastSynced] = useState("");
@@ -114,19 +115,19 @@ export default function AdminCommandCentre() {
     <main className={`min-h-screen ${shell} grid place-items-center px-5 py-12`}>
       <div className="w-full max-w-[960px] overflow-hidden rounded-[30px] border border-[var(--line)] bg-[var(--panel)] shadow-2xl md:grid md:grid-cols-[1.1fr_.9fr]">
         <div className="relative hidden min-h-[560px] flex-col justify-between overflow-hidden bg-[#0c1422] p-12 text-white md:flex">
-          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-[#1685ff]/30 shadow-[0_0_120px_#1685ff22]" />
+          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-[#714CB6]/30 shadow-[0_0_120px_#714CB622]" />
           <div className="absolute bottom-20 right-12 h-48 w-48 rounded-full border border-[#8b7cff]/30" />
           <div className="relative"><BrandLogo light /></div>
-          <div className="relative"><p className="text-[10px] font-semibold tracking-[.24em] text-[#66adff]">PRIVATE MANAGEMENT SYSTEM</p><h1 className="mt-5 max-w-md text-5xl font-semibold leading-[1.02] tracking-[-.065em]">Two portfolios.<br/>One control room.</h1><p className="mt-6 max-w-sm text-sm leading-7 text-white/55">Manage your work, publish updates and monitor both professional websites from one workspace.</p></div>
+          <div className="relative"><p className="text-[10px] font-semibold tracking-[.24em] text-[#D6C8EA]">PRIVATE MANAGEMENT SYSTEM</p><h1 className="mt-5 max-w-md text-5xl font-semibold leading-[1.02] tracking-[-.065em]">Two portfolios.<br/>One control room.</h1><p className="mt-6 max-w-sm text-sm leading-7 text-white/55">Manage your work, publish updates and monitor both professional websites from one workspace.</p></div>
           <p className="relative text-[10px] tracking-[.16em] text-white/35">SECURE ACCESS · SHEDRACK EBETE</p>
         </div>
         <form onSubmit={signIn} className="p-8 md:p-12">
           <div className="flex justify-end"><button type="button" onClick={toggleTheme} className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)]">{theme === "dark" ? <Sun size={16}/> : <Moon size={16}/>}</button></div>
-          <p className="mt-12 text-[10px] font-bold tracking-[.2em] text-[#1685ff]">ADMINISTRATOR ACCESS</p><h2 className="mt-3 text-3xl font-semibold tracking-[-.055em]">Sign in to continue.</h2><p className="mt-3 text-sm leading-6 text-[var(--muted)]">Access the combined portfolio command centre.</p>
+          <p className="mt-12 text-[10px] font-bold tracking-[.2em] text-[#714CB6]">ADMINISTRATOR ACCESS</p><h2 className="mt-3 text-3xl font-semibold tracking-[-.055em]">Sign in to continue.</h2><p className="mt-3 text-sm leading-6 text-[var(--muted)]">Access the combined portfolio command centre.</p>
           <label className="mt-9 block text-[11px] font-semibold text-[var(--soft)]">Email address</label><input className="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--panel2)] px-4 py-3.5 text-sm outline-none focus:border-[#1685ff]" type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/>
           <label className="mt-5 block text-[11px] font-semibold text-[var(--soft)]">Password</label><input className="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--panel2)] px-4 py-3.5 text-sm outline-none focus:border-[#1685ff]" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/>
           {error && <p className="mt-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-xs text-red-400">{error}</p>}
-          <button disabled={busy} className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-[#1685ff] px-4 py-4 text-sm font-semibold text-white transition hover:bg-[#0874ec] disabled:opacity-50">{busy ? "Signing in…" : "Enter command centre"}<ChevronRight size={16}/></button>
+          <button disabled={busy} className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-[#714CB6] px-4 py-4 text-sm font-semibold text-white transition hover:bg-[#5B3B91] disabled:opacity-50">{busy ? "Signing in…" : "Enter command centre"}<ChevronRight size={16}/></button>
           <p className="mt-8 text-center text-[10px] text-[var(--muted)]">Protected administrator workspace</p>
         </form>
       </div>
@@ -136,17 +137,19 @@ export default function AdminCommandCentre() {
   return (
     <main className={`min-h-screen ${shell} admin-command-centre admin-theme-${theme}`}>
       <div className="flex min-h-screen">
-        <aside className="hidden w-[258px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--panel)] px-5 py-6 lg:flex">
-          <div className="px-2"><BrandLogo light={theme === "dark"} /></div><p className="mt-2 px-2 text-[9px] tracking-[.16em] text-[var(--muted)]">PORTFOLIO COMMAND CENTRE</p>
-          <div className="mt-12"><p className="px-3 text-[9px] font-bold tracking-[.2em] text-[var(--muted)]">CONTROL ROOM</p><div className="mt-3 flex items-center gap-3 rounded-xl border border-[#1685ff]/25 bg-[#1685ff]/10 px-3 py-3 text-sm font-semibold text-[#4b9dff]"><LayoutGrid size={17}/> Overview <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#1685ff]"/></div></div>
-          <div className="mt-9"><p className="px-3 text-[9px] font-bold tracking-[.2em] text-[var(--muted)]">YOUR WEBSITES</p>{SITES.map(site=><a key={site.id} href={`/admin/workspace?site=${site.id}`} className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-[12px] font-medium text-[var(--soft)] transition hover:bg-[var(--panel2)] hover:text-[#1685ff]"><span className="h-2 w-2 rounded-full" style={{background:site.accent}}/>{site.name}<ArrowUpRight size={13} className="ml-auto opacity-50"/></a>)}</div><a href="/admin/studio" className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-[12px] font-medium text-[var(--soft)] hover:bg-[var(--panel2)] hover:text-[#8b7cff]"><WandSparkles size={15}/> Content Studio <ArrowUpRight size={13} className="ml-auto opacity-50"/></a>
+        {sidebarOpen && <button aria-label="Close navigation" onClick={() => setSidebarOpen(false)} className="fixed inset-0 z-30 bg-black/30 lg:hidden" />}
+        <aside className={"fixed inset-y-0 left-0 z-40 flex w-[256px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--panel)] px-5 py-6 transition-transform lg:static lg:z-auto lg:translate-x-0 " + (sidebarOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0")}>
+          <div className="flex items-center px-2"><BrandLogo light={theme === "dark"} /><button aria-label="Close navigation" onClick={() => setSidebarOpen(false)} className="ml-auto lg:hidden"><X size={18}/></button></div><p className="mt-2 px-2 text-[9px] tracking-[.16em] text-[var(--muted)]">PORTFOLIO COMMAND CENTRE</p>
+          <div className="mt-12"><p className="px-3 text-[9px] font-bold tracking-[.2em] text-[var(--muted)]">CONTROL ROOM</p><div className="mt-3 flex items-center gap-3 rounded-xl border border-[#714CB6]/25 bg-[#714CB6]/10 px-3 py-3 text-sm font-semibold text-[#714CB6]"><LayoutGrid size={17}/> Overview <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#1685ff]"/></div></div>
+          <div className="mt-9"><p className="px-3 text-[9px] font-bold tracking-[.2em] text-[var(--muted)]">YOUR WEBSITES</p>{SITES.map(site=><a key={site.id} href={`/admin/workspace?site=${site.id}`} className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-[12px] font-medium text-[var(--soft)] transition hover:bg-[var(--panel2)] hover:text-[#1685ff]"><span className="h-2 w-2 rounded-full" style={{background:site.accent}}/>{site.name}<ArrowUpRight size={13} className="ml-auto opacity-50"/></a>)}</div><a href="/admin/studio" className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-[12px] font-medium text-[var(--soft)] hover:bg-[var(--panel2)]"><WandSparkles size={15}/> Gemini Command Centre <ArrowUpRight size={13} className="ml-auto opacity-50"/></a>
+          <a href="/admin/workspace?site=operations&section=settings" className="mt-1 flex items-center gap-3 rounded-xl px-3 py-3 text-[12px] font-medium text-[var(--soft)] hover:bg-[var(--panel2)]"><Settings2 size={15}/> Settings <ArrowUpRight size={13} className="ml-auto opacity-50"/></a>
           <div className="mt-auto rounded-2xl border border-[var(--line)] bg-[var(--panel2)] p-4"><div className="flex items-center gap-2 text-[var(--soft)]"><ShieldCheck size={15}/><span className="text-[10px] font-semibold">SECURE WORKSPACE</span></div><p className="mt-2 text-[10px] leading-5 text-[var(--muted)]">Changes are saved to the connected GitHub repositories and deployed through Vercel.</p></div>
           <button onClick={signOut} className="mt-5 flex items-center gap-2 px-3 py-2 text-xs text-[var(--muted)] hover:text-red-400"><LogOut size={15}/> Sign out</button>
         </aside>
 
         <section className="min-w-0 flex-1">
           <header className="sticky top-0 z-20 flex min-h-[76px] items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--panel)]/90 px-4 backdrop-blur-xl sm:px-7 lg:px-10">
-            <div><p className="text-[9px] font-bold tracking-[.2em] text-[#1685ff]">PORTFOLIO MANAGEMENT</p><h1 className="mt-1 text-lg font-semibold tracking-[-.04em] sm:text-xl">Command centre</h1></div>
+            <div className="flex items-center gap-3"><button aria-label="Open navigation" onClick={() => setSidebarOpen(true)} className="rounded-lg border border-[var(--line)] p-2 lg:hidden"><Menu size={17}/></button><div><p className="text-[9px] font-bold tracking-[.2em] text-[#714CB6]">PORTFOLIO MANAGEMENT</p><h1 className="mt-1 text-lg font-semibold tracking-[-.04em] sm:text-xl">Command centre</h1></div></div>
             <div className="flex items-center gap-2 sm:gap-3"><span className="hidden text-[10px] text-[var(--muted)] sm:inline">{loading ? "Syncing…" : `Synced ${lastSynced || "—"}`}</span><button onClick={load} title="Refresh data" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-[#1685ff]"><RefreshCw size={15}/></button><button onClick={toggleTheme} title="Toggle theme" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)]">{theme==="dark"?<Sun size={15}/>:<Moon size={15}/>}</button><button onClick={signOut} title="Sign out" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-red-400 lg:hidden"><LogOut size={15}/></button></div>
           </header>
 
@@ -173,7 +176,7 @@ export default function AdminCommandCentre() {
               </section>
 
               <div className="space-y-4">
-                <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center gap-2 text-[#8b7cff]"><WandSparkles size={16}/><p className="text-[9px] font-bold tracking-[.18em]">AI CONTENT STUDIO</p></div><h3 className="mt-4 text-lg font-semibold tracking-[-.04em]">Turn source material into a case study.</h3><p className="mt-2 text-xs leading-6 text-[var(--muted)]">Gemini drafts can be generated from project notes or source text, reviewed, edited and then sent to the selected portfolio editor. Nothing is published automatically.</p><div className="mt-4 flex items-center gap-2 rounded-xl border border-[#8b7cff]/20 bg-[#8b7cff]/10 px-3 py-3 text-[10px] text-[#a99fff]"><Sparkles size={14}/> Gemini server integration</div><a href="/admin/studio" className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#7568ed] px-3 py-3 text-[10px] font-semibold text-white hover:bg-[#6659dc]">Open Gemini Content Studio <ArrowUpRight size={13}/></a></section>
+                <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center gap-2 text-[#8b7cff]"><WandSparkles size={16}/><p className="text-[9px] font-bold tracking-[.18em]">AI CONTENT STUDIO</p></div><h3 className="mt-4 text-lg font-semibold tracking-[-.04em]">Turn source material into a case study.</h3><p className="mt-2 text-xs leading-6 text-[var(--muted)]">Gemini drafts can be generated from project notes or source text, reviewed, edited and then sent to the selected portfolio editor. Nothing is published automatically.</p><div className="mt-4 flex items-center gap-2 rounded-xl border border-[#8b7cff]/20 bg-[#8b7cff]/10 px-3 py-3 text-[10px] text-[#a99fff]"><Sparkles size={14}/> Gemini server integration</div><a href="/admin/studio" className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#7568ed] px-3 py-3 text-[10px] font-semibold text-white hover:bg-[#6659dc]">Open Gemini Gemini Command Centre <ArrowUpRight size={13}/></a></section>
                 <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center gap-2 text-[#45b99b]"><BarChart3 size={16}/><p className="text-[9px] font-bold tracking-[.18em]">TRAFFIC & ANALYTICS</p></div><h3 className="mt-3 text-base font-semibold">Visitor reporting</h3><p className="mt-2 text-xs leading-6 text-[var(--muted)]">GA4 measurement IDs are installed, but reporting credentials and numeric property IDs are still required to show real visitor counts here.</p><div className="mt-4 flex items-center justify-between rounded-xl bg-[var(--panel2)] px-3 py-3"><span className="text-[10px] text-[var(--muted)]">Live traffic data</span><span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 text-[9px] text-amber-300">Not connected</span></div><a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-[10px] font-semibold text-[#45b99b]">Open Google Analytics <ArrowUpRight size={13}/></a></section>
               </div>
             </div>
