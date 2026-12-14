@@ -48,7 +48,8 @@ export default function AdminCommandCentre() {
       setError("");
     } catch (e) {
       access.clearAuthentication();
-      if (e instanceof Error && e.message !== "Sign in to load both portfolio workspaces.") setError(e.message);
+      if (e instanceof Error && e.message === "Sign in to load both portfolio workspaces.") access.clearAuthentication();
+      else if (e instanceof Error) setError(e.message);
     } finally { setLoading(false); }
   }, [access.clearAuthentication]);
 
