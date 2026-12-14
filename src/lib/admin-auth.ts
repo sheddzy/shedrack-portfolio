@@ -32,4 +32,4 @@ export async function isAdmin() {
   return isValidAdminToken(jar.get(COOKIE_NAME)?.value);
 }
 
-export const adminCookie = { name: COOKIE_NAME, maxAge: MAX_AGE };
+export const adminCookie = { name: COOKIE_NAME };
