@@ -5,7 +5,7 @@ import portfolioData from "@/data/portfolio.json";
 import { BrandLogo } from "@/components/brand";
 
 type Project = { id:string; name:string; type:string; description:string; url?:string; status?:string; summary?:string; problem?:string; purpose?:string; goals?:string[]; solution?:string; role?:string; features?:string[]; outcome?:string; contribution?:string; lessons?:string; image?:string; logo?:string; };
-const projects = portfolioData.projects as Project[];
+const projects = (portfolioData.projects as (Project & { published?: boolean })[]).filter(item => item.published !== false);
 export default function CaseStudyPage(){
  const params=useParams<{id:string}>(); const project=projects.find(item=>item.id===params.id);
  if(!project) return <main className="container py-24"><p className="eyebrow">Case study</p><h1 className="section-title mt-4">Project not found</h1><Link className="mt-8 inline-block underline" href="/">Return to portfolio</Link></main>;
