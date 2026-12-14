@@ -3,10 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import {
-  Activity, ArrowUpRight, BarChart3, CheckCircle2, ChevronRight, CircleHelp,
-  Command, ExternalLink, Eye, FileText, FolderKanban, Globe2, LayoutGrid,
-  LogOut, Moon, Plus, RefreshCw, Settings2, ShieldCheck, Sparkles, Sun,
-  TrendingUp, UploadCloud, Users, WandSparkles
+  ArrowUpRight, BarChart3, ChevronRight, ExternalLink, Eye, FileText, FolderKanban,
+  Globe2, LayoutGrid, LogOut, Moon, RefreshCw, ShieldCheck, Sparkles, Sun, WandSparkles
 } from "lucide-react";
 
 type Site = "operations" | "ai";
@@ -135,7 +133,7 @@ export default function AdminCommandCentre() {
         <section className="min-w-0 flex-1">
           <header className="sticky top-0 z-20 flex min-h-[76px] items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--panel)]/90 px-4 backdrop-blur-xl sm:px-7 lg:px-10">
             <div><p className="text-[9px] font-bold tracking-[.2em] text-[#1685ff]">PORTFOLIO MANAGEMENT</p><h1 className="mt-1 text-lg font-semibold tracking-[-.04em] sm:text-xl">Command centre</h1></div>
-            <div className="flex items-center gap-2 sm:gap-3"><span className="hidden text-[10px] text-[var(--muted)] sm:inline">Synced {lastSynced || "—"}</span><button onClick={load} title="Refresh data" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-[#1685ff]"><RefreshCw size={15}/></button><button onClick={()=>setTheme(theme==="dark"?"light":"dark")} title="Toggle theme" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)]">{theme==="dark"?<Sun size={15}/>:<Moon size={15}/>}</button><button onClick={signOut} title="Sign out" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-red-400 lg:hidden"><LogOut size={15}/></button></div>
+            <div className="flex items-center gap-2 sm:gap-3"><span className="hidden text-[10px] text-[var(--muted)] sm:inline">{loading ? "Syncing…" : `Synced ${lastSynced || "—"}`}</span><button onClick={load} title="Refresh data" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-[#1685ff]"><RefreshCw size={15}/></button><button onClick={()=>setTheme(theme==="dark"?"light":"dark")} title="Toggle theme" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)]">{theme==="dark"?<Sun size={15}/>:<Moon size={15}/>}</button><button onClick={signOut} title="Sign out" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-red-400 lg:hidden"><LogOut size={15}/></button></div>
           </header>
 
           <div className="mx-auto max-w-[1500px] px-4 py-7 sm:px-7 sm:py-9 lg:px-10">
@@ -154,7 +152,7 @@ export default function AdminCommandCentre() {
               </section>
 
               <div className="space-y-4">
-                <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center gap-2 text-[#8b7cff]"><WandSparkles size={16}/><p className="text-[9px] font-bold tracking-[.18em]">AI CONTENT STUDIO</p></div><h3 className="mt-4 text-lg font-semibold tracking-[-.04em]">Turn source material into a case study.</h3><p className="mt-2 text-xs leading-6 text-[var(--muted)]">Gemini is configured in the Vercel portfolio project. The generation workflow still needs its secure server route and review editor before it can create content.</p><div className="mt-4 flex items-center gap-2 rounded-xl border border-[#8b7cff]/20 bg-[#8b7cff]/10 px-3 py-3 text-[10px] text-[#a99fff]"><Sparkles size={14}/> Gemini key detected in Vercel configuration</div><button disabled className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-[var(--line)] px-3 py-3 text-[10px] font-semibold text-[var(--muted)] opacity-70">Generation workflow not enabled yet</button></section>
+                <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center gap-2 text-[#8b7cff]"><WandSparkles size={16}/><p className="text-[9px] font-bold tracking-[.18em]">AI CONTENT STUDIO</p></div><h3 className="mt-4 text-lg font-semibold tracking-[-.04em]">Turn source material into a case study.</h3><p className="mt-2 text-xs leading-6 text-[var(--muted)]">Gemini drafts can be generated from project notes or source text, reviewed, edited and then sent to the selected portfolio editor. Nothing is published automatically.</p><div className="mt-4 flex items-center gap-2 rounded-xl border border-[#8b7cff]/20 bg-[#8b7cff]/10 px-3 py-3 text-[10px] text-[#a99fff]"><Sparkles size={14}/> Gemini key detected in Vercel configuration</div><a href="/admin/studio" className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#7568ed] px-3 py-3 text-[10px] font-semibold text-white hover:bg-[#6659dc]">Open Gemini Content Studio <ArrowUpRight size={13}/></a></section>
                 <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center gap-2 text-[#45b99b]"><BarChart3 size={16}/><p className="text-[9px] font-bold tracking-[.18em]">TRAFFIC & ANALYTICS</p></div><h3 className="mt-3 text-base font-semibold">Visitor reporting</h3><p className="mt-2 text-xs leading-6 text-[var(--muted)]">GA4 measurement IDs are installed, but reporting credentials and numeric property IDs are still required to show real visitor counts here.</p><div className="mt-4 flex items-center justify-between rounded-xl bg-[var(--panel2)] px-3 py-3"><span className="text-[10px] text-[var(--muted)]">Live traffic data</span><span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 text-[9px] text-amber-300">Not connected</span></div><a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-[10px] font-semibold text-[#45b99b]">Open Google Analytics <ArrowUpRight size={13}/></a></section>
               </div>
             </div>
