@@ -2,12 +2,14 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
+import { BrandLogo } from "@/components/brand";
+import { useAdminAccess, useAdminTheme } from "@/lib/admin-ui";
 import {
   Activity, ArrowDownRight, ArrowUpRight, BarChart3, Bell, BriefcaseBusiness,
   Check, ChevronDown, ChevronLeft, ChevronRight, CircleHelp, CloudUpload,
   Command, ExternalLink, Eye, FileText, FolderKanban, Globe2, Image as ImageIcon,
   LayoutDashboard, LogOut, Menu, MoreHorizontal, Plus, Search, Settings2,
-  ShieldCheck, Sparkles, Trash2, Upload, Users, X
+  ShieldCheck, Sparkles, Trash2, Upload, Users, X, Sun, Moon
 } from "lucide-react";
 
 type Entry = Record<string, any> & { id: string; name?: string; title?: string; status?: string; published?: boolean };
@@ -47,7 +49,9 @@ function StatusPill({ value }: { value?: string }) {
 export default function AdminPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [authenticated, setAuthenticated] = useState(false);
+  const access = useAdminAccess();
+  const { theme, toggleTheme } = useAdminTheme();
+  const authenticated = access.authenticated;
   const [content, setContent] = useState<PortfolioContent>(initialContent);
   const [selectedSite, setSelectedSite] = useState<PortfolioSite>("operations");
   const [sha, setSha] = useState("");
@@ -66,12 +70,11 @@ export default function AdminPage() {
     if (!response.ok) throw new Error(data.error || "Unable to load portfolio content.");
     setContent({ ...initialContent, ...data.content });
     setSha(data.sha);
-    setAuthenticated(true);
   }, [selectedSite]);
 
   useEffect(() => { const requested = new URLSearchParams(window.location.search).get("site"); if (requested === "ai" || requested === "operations") setSelectedSite(requested); }, []);
   useEffect(() => { const raw = window.sessionStorage.getItem("portfolio-generated-draft"); if (!raw) return; try { const payload = JSON.parse(raw); if ((payload.site === "ai" || payload.site === "operations") && payload.entry) { setSelectedSite(payload.site); setSection("projects"); setActiveEntry(payload.entry); setEditorOpen(true); } } catch { setMessage("The generated draft could not be opened. Return to the Content Studio and try again."); } finally { window.sessionStorage.removeItem("portfolio-generated-draft"); } }, []);
-  useEffect(() => { loadContent(selectedSite).catch(() => undefined); }, [loadContent, selectedSite]);
+  useEffect(() => { if (access.ready && access.authenticated) loadContent(selectedSite).catch(() => access.clearAuthentication()); }, [access.ready, access.authenticated, access.clearAuthentication, loadContent, selectedSite]);
 
   async function login(event: FormEvent) {
     event.preventDefault(); setBusy(true); setMessage("");
@@ -79,6 +82,7 @@ export default function AdminPage() {
       const response = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Sign in failed.");
+      access.markAuthenticated();
       await loadContent();
     } catch (error) { setMessage(error instanceof Error ? error.message : "Sign in failed."); }
     finally { setBusy(false); }
@@ -99,7 +103,7 @@ export default function AdminPage() {
 
   async function logout() {
     await fetch("/api/admin/logout", { method: "POST" });
-    setAuthenticated(false); setPassword(""); setContent(initialContent);
+    access.clearAuthentication(); setPassword(""); setContent(initialContent);
   }
 
   const sectionMap: Record<Exclude<Section, "overview" | "analytics" | "settings">, string> = {
@@ -157,9 +161,9 @@ export default function AdminPage() {
   }
 
   if (!authenticated) return (
-    <main className="flex min-h-screen items-center justify-center bg-[#f5f6fa] px-5 py-12 text-[#172033]">
+    <main data-admin-shell data-admin-theme={theme} className="flex min-h-screen items-center justify-center bg-[#f5f6fa] px-5 py-12 text-[#172033]">
       <div className="grid w-full max-w-5xl overflow-hidden rounded-[28px] bg-white shadow-[0_24px_80px_rgba(25,35,65,.12)] md:grid-cols-[1.05fr_.95fr]">
-        <div className="hidden flex-col justify-between bg-[#151a35] p-12 text-white md:flex"><div><div className="flex items-center gap-3"><div className="grid h-10 w-10 place-items-center rounded-xl bg-[#7779ed] text-lg font-bold">SE</div><span className="text-sm font-semibold tracking-wide">SHEDRACK EBETE</span></div><div className="mt-24"><p className="text-xs font-semibold uppercase tracking-[.22em] text-[#a8aaff]">Private workspace</p><h1 className="mt-5 max-w-sm text-5xl font-semibold leading-[1.05] tracking-[-.055em]">Your work.<br/>One clear view.</h1><p className="mt-5 max-w-sm text-sm leading-7 text-white/60">Manage projects, publish case studies and keep your professional portfolio current.</p></div><p className="text-xs text-white/40">Portfolio management · Secure access</p></div></div>
+        <div className="hidden flex-col justify-between bg-[#151a35] p-12 text-white md:flex"><div><BrandLogo light /><div className="mt-24"><p className="text-xs font-semibold uppercase tracking-[.22em] text-[#a8aaff]">Private workspace</p><h1 className="mt-5 max-w-sm text-5xl font-semibold leading-[1.05] tracking-[-.055em]">Your work.<br/>One clear view.</h1><p className="mt-5 max-w-sm text-sm leading-7 text-white/60">Manage projects, publish case studies and keep your professional portfolio current.</p></div><p className="text-xs text-white/40">Portfolio management · Secure access</p></div></div>
         <form onSubmit={login} className="p-8 md:p-12"><a href="/" className="text-xs font-semibold text-[#7478e8]">← Back to portfolio</a><p className="mt-16 text-xs font-semibold uppercase tracking-[.18em] text-[#7779ed]">Admin sign in</p><h2 className="mt-3 text-3xl font-semibold tracking-[-.05em]">Welcome back.</h2><p className="mt-2 text-sm leading-6 text-[#7a8292]">Sign in to access your portfolio workspace.</p><label className="mt-9 block text-xs font-semibold">Email address</label><input className={inputClass+" mt-2"} type="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="you@example.com" autoComplete="username" required/><label className="mt-5 block text-xs font-semibold">Password</label><input className={inputClass+" mt-2"} type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password" required/><button disabled={busy} className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-[#252b52] px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-[#393f70] disabled:opacity-50">{busy?"Signing in…":"Sign in to dashboard"}<ChevronRight size={16}/></button>{message&&<p className="mt-4 rounded-xl bg-red-50 p-3 text-xs text-red-700">{message}</p>}<p className="mt-8 text-center text-[11px] text-[#a0a6b2]">Protected workspace · Shedrack Ebete</p></form>
       </div>
     </main>
@@ -167,15 +171,15 @@ export default function AdminPage() {
 
   const title = nav.find(n => n.id === section)?.label || "Overview";
   return (
-    <div className="min-h-screen bg-[#f5f6fa] text-[#20243a]">
+    <div data-admin-shell data-admin-theme={theme} className="min-h-screen bg-[#f5f6fa] text-[#20243a]">
       {sidebarOpen && <button aria-label="Close navigation" onClick={()=>setSidebarOpen(false)} className="fixed inset-0 z-30 bg-[#10152b]/40 lg:hidden"/>}
       <aside className={"fixed inset-y-0 left-0 z-40 flex w-[258px] flex-col border-r border-[#eceef3] bg-white transition-transform lg:translate-x-0 "+(sidebarOpen?"translate-x-0":"-translate-x-full")}>
-        <div className="flex h-[76px] items-center gap-3 border-b border-[#f0f1f5] px-6"><div className="grid h-9 w-9 place-items-center rounded-xl bg-[#7478e8] text-sm font-bold text-white">SE</div><div><p className="text-[12px] font-bold tracking-[.08em]">SHEDRACK EBETE</p><p className="mt-0.5 text-[10px] text-[#9298a8]">Portfolio workspace</p></div><button onClick={()=>setSidebarOpen(false)} className="ml-auto lg:hidden"><X size={18}/></button></div>
+        <div className="flex h-[76px] items-center gap-3 border-b border-[#f0f1f5] px-6"><BrandLogo /><button onClick={()=>setSidebarOpen(false)} className="ml-auto lg:hidden"><X size={18}/></button></div>
         <div className="px-4 pt-6">{["Workspace","Manage content","Insights"].map(group=><div key={group} className="mb-6"><p className="mb-2 px-3 text-[9px] font-bold uppercase tracking-[.17em] text-[#a0a5b3]">{group}</p>{visibleNav.filter(n=>n.group===group).map(item=>{const Icon=item.icon;return <button key={item.id} onClick={()=>{setSection(item.id);setSidebarOpen(false);setQuery("");}} className={"mb-1 flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-[12px] font-medium transition "+(section===item.id?"bg-[#f0f0ff] text-[#6266d9]":"text-[#747b8c] hover:bg-[#f7f8fb] hover:text-[#252b52]")}><Icon size={16}/>{item.label}{item.id==="projects"&&<span className="ml-auto rounded-md bg-white px-2 py-0.5 text-[10px] text-[#747b8c]">{totalProjects}</span>}</button>})}</div>)}</div>
         <div className="mt-auto border-t border-[#f0f1f5] p-4"><div className="flex items-center gap-3 rounded-xl bg-[#f7f8fb] p-3"><div className="grid h-9 w-9 place-items-center rounded-full bg-[#e6e7ff] text-xs font-bold text-[#6266d9]">SE</div><div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold">Shedrack Ebete</p><p className="text-[10px] text-[#9298a8]">Administrator</p></div><button onClick={logout} title="Sign out" className="text-[#8d94a3] hover:text-red-600"><LogOut size={16}/></button></div></div>
       </aside>
       <div className="lg:pl-[258px]">
-        <header className="sticky top-0 z-20 flex h-[76px] items-center justify-between border-b border-[#e9ebf1] bg-white/90 px-5 backdrop-blur-xl md:px-8"><div className="flex items-center gap-3"><button onClick={()=>setSidebarOpen(true)} className="lg:hidden"><Menu size={20}/></button><div><div className="flex items-center gap-2 text-[10px] text-[#9ba1ae]"><span>Workspace</span><ChevronRight size={11}/><span className="text-[#52596b]">{title}</span></div><p className="mt-1 text-[13px] font-semibold">{title}</p></div></div><div className="flex items-center gap-2 md:gap-4"><label className="flex items-center gap-1 text-[9px] font-semibold text-[#7c8494]">MANAGE<select aria-label="Select portfolio" className="max-w-[132px] rounded-lg border border-[#e8eaf0] bg-white px-2 py-2 text-[10px] text-[#252b52] outline-none" value={selectedSite} onChange={e=>{setSelectedSite(e.target.value as PortfolioSite);setSection("projects");setQuery("");setEditorOpen(false);setActiveEntry(null);}}><option value="operations">Operations portfolio</option><option value="ai">AI Engineering portfolio</option></select></label><a href={selectedSite==="ai"?"https://portfolio.shedrackebete.online":"/"} target="_blank" className="hidden items-center gap-2 rounded-lg border border-[#e8eaf0] px-3 py-2 text-[11px] font-medium text-[#6f7789] sm:flex">View live site <ExternalLink size={13}/></a><span className="hidden h-7 w-px bg-[#eceef3] sm:block"/><div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f0f0ff] text-xs font-bold text-[#6266d9]">SE</div></div></header>
+        <header className="sticky top-0 z-20 flex h-[76px] items-center justify-between border-b border-[#e9ebf1] bg-white/90 px-5 backdrop-blur-xl md:px-8"><div className="flex items-center gap-3"><button onClick={()=>setSidebarOpen(true)} className="lg:hidden"><Menu size={20}/></button><div><div className="flex items-center gap-2 text-[10px] text-[#9ba1ae]"><span>Workspace</span><ChevronRight size={11}/><span className="text-[#52596b]">{title}</span></div><p className="mt-1 text-[13px] font-semibold">{title}</p></div></div><div className="flex items-center gap-2 md:gap-4"><a href="/admin" className="hidden rounded-lg border border-[#e8eaf0] px-3 py-2 text-[10px] font-semibold text-[#6f7789] sm:inline-flex">Command centre</a><a href="/admin/studio" className="hidden rounded-lg border border-[#e8eaf0] px-3 py-2 text-[10px] font-semibold text-[#6f7789] sm:inline-flex">Content Studio</a><button onClick={toggleTheme} aria-label="Toggle dashboard theme" className="rounded-lg border border-[#e8eaf0] p-2 text-[#6f7789]">{theme==="dark"?<Sun size={15}/>:<Moon size={15}/>}</button><label className="flex items-center gap-1 text-[9px] font-semibold text-[#7c8494]">MANAGE<select aria-label="Select portfolio" className="max-w-[132px] rounded-lg border border-[#e8eaf0] bg-white px-2 py-2 text-[10px] text-[#252b52] outline-none" value={selectedSite} onChange={e=>{setSelectedSite(e.target.value as PortfolioSite);setSection("projects");setQuery("");setEditorOpen(false);setActiveEntry(null);}}><option value="operations">Operations portfolio</option><option value="ai">AI Engineering portfolio</option></select></label><a href={selectedSite==="ai"?"https://portfolio.shedrackebete.online":"/"} target="_blank" className="hidden items-center gap-2 rounded-lg border border-[#e8eaf0] px-3 py-2 text-[11px] font-medium text-[#6f7789] sm:flex">View live site <ExternalLink size={13}/></a><span className="hidden h-7 w-px bg-[#eceef3] sm:block"/><div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#f0f0ff] text-xs font-bold text-[#6266d9]">SE</div></div></header>
         <main className="mx-auto max-w-[1440px] px-5 py-7 md:px-8 md:py-9">
           {message&&<div className="mb-5 flex items-start justify-between gap-3 rounded-xl border border-[#d9e9df] bg-[#eff8f1] px-4 py-3 text-xs text-[#287445]"><span>{message}</span><button onClick={()=>setMessage("")}><X size={14}/></button></div>}
           {section==="overview"&&<><div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-[11px] font-medium text-[#9298a8]">MONDAY, YOUR WORKSPACE</p><h1 className="mt-2 text-[30px] font-semibold tracking-[-.055em]">Good to have you here.</h1><p className="mt-2 text-sm text-[#858c9c]">A snapshot of your professional presence and published work.</p></div><button onClick={()=>{setSection("projects");setActiveEntry(selectedSite==="ai"?{id:crypto.randomUUID(),slug:crypto.randomUUID(),name:"Untitled project",type:"SOFTWARE · APPLICATION DEVELOPMENT",summary:"",status:"In development",liveUrl:"",stack:[],role:"",problem:"",approach:"",capabilities:[],note:"",accent:"visual-generic",published:false}:{id:crypto.randomUUID(),name:"Untitled project",type:"Product / Software",description:"",summary:"",problem:"",purpose:"",solution:"",role:"",outcome:"",status:"In development",published:false,url:"",image:"",seoTitle:"",seoDescription:"",tags:[]});setEditorOpen(true);}} className="flex items-center justify-center gap-2 rounded-xl bg-[#252b52] px-4 py-3 text-xs font-semibold text-white shadow-lg shadow-[#252b52]/10"><Plus size={15}/> New project</button></div>
