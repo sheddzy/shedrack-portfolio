@@ -185,7 +185,7 @@ export default function AdminPage() {
 
   const title = nav.find(n => n.id === section)?.label || "Overview";
   return (
-    <div data-admin-shell data-admin-theme={theme} className="min-h-screen bg-[#f5f6fa] text-[#20243a]">
+    <div data-admin-shell data-admin-theme={theme} className="min-h-screen bg-[#f5f6fa] text-[#20243a] admin-workspace admin-theme-"+theme>
       {sidebarOpen && <button aria-label="Close navigation" onClick={()=>setSidebarOpen(false)} className="fixed inset-0 z-30 bg-[#10152b]/40 lg:hidden"/>}
       <aside className={"fixed inset-y-0 left-0 z-40 flex w-[258px] flex-col border-r border-[#eceef3] bg-white transition-transform lg:translate-x-0 "+(sidebarOpen?"translate-x-0":"-translate-x-full")}>
         <div className="flex h-[76px] items-center gap-3 border-b border-[#f0f1f5] px-6"><BrandLogo /><button onClick={()=>setSidebarOpen(false)} className="ml-auto lg:hidden"><X size={18}/></button></div>
