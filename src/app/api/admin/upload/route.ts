@@ -1,6 +1,8 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { randomUUID } from "node:crypto";
 import { isAdmin } from "@/lib/admin-auth";
+import { getPostHogClient } from "@/lib/posthog-server";
+import { emitPostHogLog, flushPostHogLogs } from "@/lib/posthog-logger";
 
 export const runtime = "nodejs";
 const REPO = process.env.GITHUB_REPOSITORY || "sheddzy/shedrack-portfolio";
@@ -24,8 +26,20 @@ export async function POST(request: Request) {
     body: JSON.stringify({ message: "Upload portfolio image from admin dashboard", content: encoded })
   });
   const payload = await result.json().catch(() => ({}));
-  if (!result.ok) return NextResponse.json({ error: payload.message || "Image upload failed." }, { status: result.status });
+  if (!result.ok) {
+    emitPostHogLog("error", "Admin image upload failed", { route: "/api/admin/upload", github_status: result.status });
+    after(() => flushPostHogLogs());
+    return NextResponse.json({ error: payload.message || "Image upload failed." }, { status: result.status });
+  }
+  emitPostHogLog("info", "Admin image uploaded", { route: "/api/admin/upload", file_type: extension, file_size_bytes: file.size });
+  after(() => flushPostHogLogs());
   const branch = process.env.GITHUB_BRANCH || "main";
   const publicUrl = `https://raw.githubusercontent.com/${REPO}/${branch}/${path}`;
+  const adminId = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const posthog = getPostHogClient();
+  if (posthog && adminId) {
+    posthog.capture({ distinctId: adminId, event: "admin_image_uploaded", properties: { file_type: extension, file_size_bytes: file.size } });
+    await posthog.flush().catch(() => {});
+  }
   return NextResponse.json({ ok: true, url: publicUrl });
 }
