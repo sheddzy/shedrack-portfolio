@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import type { FormEvent } from "react";
 import { ArrowLeft, ArrowUpRight, FileText, Sparkles, UploadCloud, WandSparkles } from "lucide-react";
 
 type Site = "operations" | "ai";
@@ -25,7 +26,7 @@ export default function ContentStudio() {
     setNotice(`Loaded ${file.name}. Review the source text before generating.`);
   }
 
-  async function generate(event: React.FormEvent<HTMLFormElement>) {
+  async function generate(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError(""); setNotice(""); setDraft("");
     try {
       const response = await fetch("/api/admin/generate", {
