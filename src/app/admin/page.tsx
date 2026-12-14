@@ -30,6 +30,9 @@ export default function AdminCommandCentre() {
   const [error, setError] = useState("");
   const [content, setContent] = useState<Record<Site, Content>>({ operations: {}, ai: {} });
   const [lastSynced, setLastSynced] = useState("");
+  const [traffic, setTraffic] = useState<any>(null);
+  const [trafficLoading, setTrafficLoading] = useState(false);
+  const [trafficRange, setTrafficRange] = useState<"7d"|"30d"|"90d">("30d");
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -50,6 +53,19 @@ export default function AdminCommandCentre() {
   }, [access.clearAuthentication]);
 
   useEffect(() => { if (access.ready && access.authenticated) void load(); }, [access.ready, access.authenticated, load]);
+  useEffect(() => {
+    if (!access.authenticated) return;
+    let cancelled = false;
+    setTrafficLoading(true);
+    Promise.all(["operations", "ai"].map(async site => {
+      const response = await fetch(`/api/admin/analytics?site=${site}&range=${trafficRange}`, { cache: "no-store" });
+      const data = await response.json();
+      return { site, ...data, httpOk: response.ok };
+    })).then(results => { if (!cancelled) setTraffic({ operations: results[0], ai: results[1] }); })
+      .catch(error => { if (!cancelled) setTraffic({ error: error instanceof Error ? error.message : "Analytics unavailable." }); })
+      .finally(() => { if (!cancelled) setTrafficLoading(false); });
+    return () => { cancelled = true; };
+  }, [access.authenticated, trafficRange]);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError("");
@@ -139,6 +155,13 @@ export default function AdminCommandCentre() {
             <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               {[{label:"Managed websites",value:"02",hint:"Separate public experiences",icon:Globe2},{label:"Portfolio entries",value:stats.total,hint:"Across both websites",icon:FolderKanban},{label:"Published entries",value:stats.published,hint:"Marked public in content",icon:Eye},{label:"Drafts & in progress",value:stats.drafts,hint:"Not marked as published",icon:FileText}].map((item,i)=>{const Icon=item.icon;return <article key={item.label} className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center justify-between"><p className="text-[11px] font-medium text-[var(--muted)]">{item.label}</p><span className="grid h-9 w-9 place-items-center rounded-xl bg-[#1685ff]/10 text-[#4b9dff]"><Icon size={17}/></span></div><p className="mt-6 text-3xl font-semibold tracking-[-.06em]">{item.value}</p><p className="mt-1 text-[10px] text-[var(--muted)]">{item.hint}</p></article>})}
             </div>
+
+            <section className="mt-7 overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--panel)]">
+              <div className="flex flex-col justify-between gap-3 border-b border-[var(--line)] px-5 py-5 sm:flex-row sm:items-center sm:px-6"><div><p className="text-[9px] font-bold tracking-[.18em] text-[#45b99b]">AUDIENCE INTELLIGENCE</p><h3 className="mt-2 text-lg font-semibold tracking-[-.04em]">Combined website traffic</h3><p className="mt-1 text-[10px] text-[var(--muted)]">Actual GA4 reporting for both properties. No estimated or sample counts.</p></div><select value={trafficRange} onChange={e=>setTrafficRange(e.target.value as "7d"|"30d"|"90d")} className="rounded-lg border border-[var(--line)] bg-[var(--panel2)] px-3 py-2 text-xs"><option value="7d">Last 7 days</option><option value="30d">Last 30 days</option><option value="90d">Last 90 days</option></select></div>
+              {trafficLoading&&<p className="px-6 py-6 text-xs text-[var(--muted)]">Retrieving both GA4 properties…</p>}
+              {!trafficLoading&&traffic&&<div className="grid gap-0 md:grid-cols-2">{[{key:"operations",label:"Operations portfolio",domain:"shedrackebete.online"},{key:"ai",label:"AI Engineering portfolio",domain:"portfolio.shedrackebete.online"}].map(site=>{const report=traffic[site.key];const ready=report?.configured&&!report?.error;return <div key={site.key} className="p-5 sm:p-6"><div className="flex items-center justify-between gap-3"><div><p className="text-xs font-semibold">{site.label}</p><p className="mt-1 text-[10px] text-[var(--muted)]">{site.domain}</p></div><span className={`rounded-full px-2.5 py-1 text-[9px] ${ready?"bg-emerald-500/10 text-emerald-400":"bg-amber-500/10 text-amber-300"}`}>{ready?"Reporting connected":"Setup required"}</span></div><div className="mt-5 grid grid-cols-3 gap-2"><div><p className="text-2xl font-semibold">{ready?Number(report.summary.users).toLocaleString():"—"}</p><p className="text-[9px] text-[var(--muted)]">Users</p></div><div><p className="text-2xl font-semibold">{ready?Number(report.summary.sessions).toLocaleString():"—"}</p><p className="text-[9px] text-[var(--muted)]">Sessions</p></div><div><p className="text-2xl font-semibold">{ready?Number(report.summary.pageViews).toLocaleString():"—"}</p><p className="text-[9px] text-[var(--muted)]">Page views</p></div></div><a href={`/admin/workspace?site=${site.key}`} className="mt-5 inline-flex items-center gap-2 text-[10px] font-semibold text-[#45b99b]">Open individual analytics <ArrowUpRight size={13}/></a>{!ready&&<p className="mt-3 text-[9px] leading-5 text-[var(--muted)]">{report?.message||report?.error||"GA4 reporting credentials are not configured."}</p>}</div>})}</div>}
+              {!trafficLoading&&!traffic&&<p className="px-6 py-6 text-xs text-[var(--muted)]">Analytics report is not available yet.</p>}
+            </section>
 
             <div className="mt-7 grid gap-4 xl:grid-cols-[1.45fr_.75fr]">
               <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5 sm:p-6">
