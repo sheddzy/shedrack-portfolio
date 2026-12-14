@@ -1,5 +1,4 @@
 {
-  "profileImage": "https://raw.githubusercontent.com/sheddzy/shedrack-portfolio/main/public/uploads/b969852a-0816-4740-83a5-ebcf0dc386fa.jpg",
   "projects": [
     {
       "id": "atelieros",
@@ -129,17 +128,6 @@
       "status": "Active"
     }
   ],
-  "digitalSetups": [],
-  "experience": [
-    {
-      "id": "i-am-fit-nigeria",
-      "organisation": "I Am Fit Nigeria",
-      "position": "Branch Operations Manager",
-      "start": "2025",
-      "end": "2025",
-      "status": "Resigned"
-    }
-  ],
   "training": [
     {
       "id": "kbc-customer-service",
@@ -160,5 +148,17 @@
       "detail": "Trained more than 20 students"
     }
   ],
-  "metrics": []
+  "experience": [
+    {
+      "id": "i-am-fit-nigeria",
+      "organisation": "I Am Fit Nigeria",
+      "position": "Branch Operations Manager",
+      "start": "2025",
+      "end": "2025",
+      "status": "Resigned"
+    }
+  ],
+  "digitalSetups": [],
+  "metrics": [],
+  "profileImage": "https://raw.githubusercontent.com/sheddzy/shedrack-portfolio/main/public/uploads/b969852a-0816-4740-83a5-ebcf0dc386fa.jpg"
 }
