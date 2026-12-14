@@ -70,6 +70,7 @@ export default function AdminPage() {
   }, [selectedSite]);
 
   useEffect(() => { const requested = new URLSearchParams(window.location.search).get("site"); if (requested === "ai" || requested === "operations") setSelectedSite(requested); }, []);
+  useEffect(() => { const raw = window.sessionStorage.getItem("portfolio-generated-draft"); if (!raw) return; try { const payload = JSON.parse(raw); if ((payload.site === "ai" || payload.site === "operations") && payload.entry) { setSelectedSite(payload.site); setSection("projects"); setActiveEntry(payload.entry); setEditorOpen(true); } } catch { setMessage("The generated draft could not be opened. Return to the Content Studio and try again."); } finally { window.sessionStorage.removeItem("portfolio-generated-draft"); } }, []);
   useEffect(() => { loadContent(selectedSite).catch(() => undefined); }, [loadContent, selectedSite]);
 
   async function login(event: FormEvent) {
