@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import type { FormEvent } from "react";
 import {
   Activity, ArrowUpRight, BarChart3, CheckCircle2, ChevronRight, CircleHelp,
   Command, ExternalLink, Eye, FileText, FolderKanban, Globe2, LayoutGrid,
@@ -56,7 +57,7 @@ export default function AdminCommandCentre() {
 
   useEffect(() => { window.localStorage.setItem("shedrack-admin-theme", theme); }, [theme]);
 
-  async function signIn(event: React.FormEvent<HTMLFormElement>) {
+  async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError("");
     try {
       const response = await fetch("/api/admin/login", {
