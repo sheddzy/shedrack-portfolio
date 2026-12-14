@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
 import { BrandLogo } from "@/components/brand";
+import { useAdminAccess, useAdminTheme } from "@/lib/admin-ui";
 import {
   ArrowUpRight, BarChart3, ChevronRight, ExternalLink, Eye, FileText, FolderKanban,
   Globe2, LayoutGrid, LogOut, Moon, RefreshCw, ShieldCheck, Sparkles, Sun, WandSparkles
@@ -21,11 +22,12 @@ const isPublished = (item: Entry) => item.published === true || /published|live/
 export default function AdminCommandCentre() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [authenticated, setAuthenticated] = useState(false);
+  const access = useAdminAccess();
+  const { theme, toggleTheme } = useAdminTheme();
+  const authenticated = access.authenticated;
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [theme, setTheme] = useState<"light" | "dark">("dark");
   const [content, setContent] = useState<Record<Site, Content>>({ operations: {}, ai: {} });
   const [lastSynced, setLastSynced] = useState("");
 
@@ -39,22 +41,15 @@ export default function AdminCommandCentre() {
       if (!ops.ok || !ai.ok) throw new Error("Sign in to load both portfolio workspaces.");
       const [opsData, aiData] = await Promise.all([ops.json(), ai.json()]);
       setContent({ operations: opsData.content || {}, ai: aiData.content || {} });
-      setAuthenticated(true);
       setLastSynced(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
       setError("");
     } catch (e) {
-      setAuthenticated(false);
+      access.clearAuthentication();
       if (e instanceof Error && e.message !== "Sign in to load both portfolio workspaces.") setError(e.message);
     } finally { setLoading(false); }
-  }, []);
+  }, [access.clearAuthentication]);
 
-  useEffect(() => {
-    const saved = window.localStorage.getItem("shedrack-admin-theme");
-    if (saved === "light" || saved === "dark") setTheme(saved);
-    load();
-  }, [load]);
-
-  useEffect(() => { window.localStorage.setItem("shedrack-admin-theme", theme); }, [theme]);
+  useEffect(() => { if (access.ready && access.authenticated) void load(); }, [access.ready, access.authenticated, load]);
 
   async function signIn(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError("");
@@ -65,6 +60,7 @@ export default function AdminCommandCentre() {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Sign in failed.");
+      access.markAuthenticated();
       await load();
     } catch (e) { setError(e instanceof Error ? e.message : "Sign in failed."); }
     finally { setBusy(false); }
@@ -72,7 +68,7 @@ export default function AdminCommandCentre() {
 
   async function signOut() {
     await fetch("/api/admin/logout", { method: "POST" });
-    setAuthenticated(false); setPassword("");
+    access.clearAuthentication(); setPassword("");
   }
 
   const stats = useMemo(() => {
@@ -108,7 +104,7 @@ export default function AdminCommandCentre() {
           <p className="relative text-[10px] tracking-[.16em] text-white/35">SECURE ACCESS · SHEDRACK EBETE</p>
         </div>
         <form onSubmit={signIn} className="p-8 md:p-12">
-          <div className="flex justify-end"><button type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)]">{theme === "dark" ? <Sun size={16}/> : <Moon size={16}/>}</button></div>
+          <div className="flex justify-end"><button type="button" onClick={toggleTheme} className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)]">{theme === "dark" ? <Sun size={16}/> : <Moon size={16}/>}</button></div>
           <p className="mt-12 text-[10px] font-bold tracking-[.2em] text-[#1685ff]">ADMINISTRATOR ACCESS</p><h2 className="mt-3 text-3xl font-semibold tracking-[-.055em]">Sign in to continue.</h2><p className="mt-3 text-sm leading-6 text-[var(--muted)]">Access the combined portfolio command centre.</p>
           <label className="mt-9 block text-[11px] font-semibold text-[var(--soft)]">Email address</label><input className="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--panel2)] px-4 py-3.5 text-sm outline-none focus:border-[#1685ff]" type="email" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/>
           <label className="mt-5 block text-[11px] font-semibold text-[var(--soft)]">Password</label><input className="mt-2 w-full rounded-xl border border-[var(--line)] bg-[var(--panel2)] px-4 py-3.5 text-sm outline-none focus:border-[#1685ff]" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/>
@@ -126,7 +122,7 @@ export default function AdminCommandCentre() {
         <aside className="hidden w-[258px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--panel)] px-5 py-6 lg:flex">
           <div className="px-2"><BrandLogo /></div><p className="mt-2 px-2 text-[9px] tracking-[.16em] text-[var(--muted)]">PORTFOLIO COMMAND CENTRE</p>
           <div className="mt-12"><p className="px-3 text-[9px] font-bold tracking-[.2em] text-[var(--muted)]">CONTROL ROOM</p><div className="mt-3 flex items-center gap-3 rounded-xl border border-[#1685ff]/25 bg-[#1685ff]/10 px-3 py-3 text-sm font-semibold text-[#4b9dff]"><LayoutGrid size={17}/> Overview <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#1685ff]"/></div></div>
-          <div className="mt-9"><p className="px-3 text-[9px] font-bold tracking-[.2em] text-[var(--muted)]">YOUR WEBSITES</p>{SITES.map(site=><a key={site.id} href={`/admin/workspace?site=${site.id}`} className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-[12px] font-medium text-[var(--soft)] transition hover:bg-[var(--panel2)] hover:text-[#1685ff]"><span className="h-2 w-2 rounded-full" style={{background:site.accent}}/>{site.name}<ArrowUpRight size={13} className="ml-auto opacity-50"/></a>)}</div>
+          <div className="mt-9"><p className="px-3 text-[9px] font-bold tracking-[.2em] text-[var(--muted)]">YOUR WEBSITES</p>{SITES.map(site=><a key={site.id} href={`/admin/workspace?site=${site.id}`} className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-[12px] font-medium text-[var(--soft)] transition hover:bg-[var(--panel2)] hover:text-[#1685ff]"><span className="h-2 w-2 rounded-full" style={{background:site.accent}}/>{site.name}<ArrowUpRight size={13} className="ml-auto opacity-50"/></a>)}</div><a href="/admin/studio" className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-[12px] font-medium text-[var(--soft)] hover:bg-[var(--panel2)] hover:text-[#8b7cff]"><WandSparkles size={15}/> Content Studio <ArrowUpRight size={13} className="ml-auto opacity-50"/></a>
           <div className="mt-auto rounded-2xl border border-[var(--line)] bg-[var(--panel2)] p-4"><div className="flex items-center gap-2 text-[var(--soft)]"><ShieldCheck size={15}/><span className="text-[10px] font-semibold">SECURE WORKSPACE</span></div><p className="mt-2 text-[10px] leading-5 text-[var(--muted)]">Changes are saved to the connected GitHub repositories and deployed through Vercel.</p></div>
           <button onClick={signOut} className="mt-5 flex items-center gap-2 px-3 py-2 text-xs text-[var(--muted)] hover:text-red-400"><LogOut size={15}/> Sign out</button>
         </aside>
@@ -134,7 +130,7 @@ export default function AdminCommandCentre() {
         <section className="min-w-0 flex-1">
           <header className="sticky top-0 z-20 flex min-h-[76px] items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--panel)]/90 px-4 backdrop-blur-xl sm:px-7 lg:px-10">
             <div><p className="text-[9px] font-bold tracking-[.2em] text-[#1685ff]">PORTFOLIO MANAGEMENT</p><h1 className="mt-1 text-lg font-semibold tracking-[-.04em] sm:text-xl">Command centre</h1></div>
-            <div className="flex items-center gap-2 sm:gap-3"><span className="hidden text-[10px] text-[var(--muted)] sm:inline">{loading ? "Syncing…" : `Synced ${lastSynced || "—"}`}</span><button onClick={load} title="Refresh data" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-[#1685ff]"><RefreshCw size={15}/></button><button onClick={()=>setTheme(theme==="dark"?"light":"dark")} title="Toggle theme" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)]">{theme==="dark"?<Sun size={15}/>:<Moon size={15}/>}</button><button onClick={signOut} title="Sign out" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-red-400 lg:hidden"><LogOut size={15}/></button></div>
+            <div className="flex items-center gap-2 sm:gap-3"><span className="hidden text-[10px] text-[var(--muted)] sm:inline">{loading ? "Syncing…" : `Synced ${lastSynced || "—"}`}</span><button onClick={load} title="Refresh data" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-[#1685ff]"><RefreshCw size={15}/></button><button onClick={toggleTheme} title="Toggle theme" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)]">{theme==="dark"?<Sun size={15}/>:<Moon size={15}/>}</button><button onClick={signOut} title="Sign out" className="rounded-xl border border-[var(--line)] p-2.5 text-[var(--soft)] hover:text-red-400 lg:hidden"><LogOut size={15}/></button></div>
           </header>
 
           <div className="mx-auto max-w-[1500px] px-4 py-7 sm:px-7 sm:py-9 lg:px-10">
@@ -153,7 +149,7 @@ export default function AdminCommandCentre() {
               </section>
 
               <div className="space-y-4">
-                <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center gap-2 text-[#8b7cff]"><WandSparkles size={16}/><p className="text-[9px] font-bold tracking-[.18em]">AI CONTENT STUDIO</p></div><h3 className="mt-4 text-lg font-semibold tracking-[-.04em]">Turn source material into a case study.</h3><p className="mt-2 text-xs leading-6 text-[var(--muted)]">Gemini drafts can be generated from project notes or source text, reviewed, edited and then sent to the selected portfolio editor. Nothing is published automatically.</p><div className="mt-4 flex items-center gap-2 rounded-xl border border-[#8b7cff]/20 bg-[#8b7cff]/10 px-3 py-3 text-[10px] text-[#a99fff]"><Sparkles size={14}/> Gemini key detected in Vercel configuration</div><a href="/admin/studio" className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#7568ed] px-3 py-3 text-[10px] font-semibold text-white hover:bg-[#6659dc]">Open Gemini Content Studio <ArrowUpRight size={13}/></a></section>
+                <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center gap-2 text-[#8b7cff]"><WandSparkles size={16}/><p className="text-[9px] font-bold tracking-[.18em]">AI CONTENT STUDIO</p></div><h3 className="mt-4 text-lg font-semibold tracking-[-.04em]">Turn source material into a case study.</h3><p className="mt-2 text-xs leading-6 text-[var(--muted)]">Gemini drafts can be generated from project notes or source text, reviewed, edited and then sent to the selected portfolio editor. Nothing is published automatically.</p><div className="mt-4 flex items-center gap-2 rounded-xl border border-[#8b7cff]/20 bg-[#8b7cff]/10 px-3 py-3 text-[10px] text-[#a99fff]"><Sparkles size={14}/> Gemini server integration</div><a href="/admin/studio" className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#7568ed] px-3 py-3 text-[10px] font-semibold text-white hover:bg-[#6659dc]">Open Gemini Content Studio <ArrowUpRight size={13}/></a></section>
                 <section className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-5"><div className="flex items-center gap-2 text-[#45b99b]"><BarChart3 size={16}/><p className="text-[9px] font-bold tracking-[.18em]">TRAFFIC & ANALYTICS</p></div><h3 className="mt-3 text-base font-semibold">Visitor reporting</h3><p className="mt-2 text-xs leading-6 text-[var(--muted)]">GA4 measurement IDs are installed, but reporting credentials and numeric property IDs are still required to show real visitor counts here.</p><div className="mt-4 flex items-center justify-between rounded-xl bg-[var(--panel2)] px-3 py-3"><span className="text-[10px] text-[var(--muted)]">Live traffic data</span><span className="rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 text-[9px] text-amber-300">Not connected</span></div><a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 text-[10px] font-semibold text-[#45b99b]">Open Google Analytics <ArrowUpRight size={13}/></a></section>
               </div>
             </div>
