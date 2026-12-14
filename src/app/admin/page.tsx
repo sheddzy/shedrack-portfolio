@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import posthog from "posthog-js";
 
 type Entry = { id: string; name?: string; organisation?: string; type?: string; title?: string; description?: string; detail?: string; url?: string; status?: string; image?: string; logo?: string };
 type Content = { projects: Entry[]; workItems: Entry[]; training: Entry[]; profileImage?: string };
@@ -35,6 +36,9 @@ export default function AdminPage() {
       const response = await fetch("/api/admin/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error);
+      // The admin is a single env-configured account with no user id, so the verified email is the only stable key.
+      const adminEmail = email.trim().toLowerCase();
+      posthog.identify(adminEmail, { email: adminEmail, role: "admin" });
       await loadContent();
     } catch (error) { setMessage(error instanceof Error ? error.message : "Login failed."); }
     finally { setBusy(false); }
@@ -54,6 +58,7 @@ export default function AdminPage() {
 
   async function logout() {
     await fetch("/api/admin/logout", { method: "POST" });
+    posthog.reset();
     setAuthenticated(false); setPassword(""); setContent(emptyContent);
   }
 
@@ -81,10 +86,12 @@ export default function AdminPage() {
         ? { id: crypto.randomUUID(), name: "New work item", type: "Work category", description: "", url: "", status: "Completed" }
         : { id: crypto.randomUUID(), organisation: "Organisation", title: "Training title", detail: "Training" };
     setContent(current => ({ ...current, [section]: [...current[section], item] }));
+    posthog.capture("admin_entry_added", { section });
   }
 
   function removeEntry(index: number) {
     setContent(current => ({ ...current, [section]: current[section].filter((_, i) => i !== index) }));
+    posthog.capture("admin_entry_removed", { section });
   }
 
   if (!authenticated) return <main className="min-h-screen bg-[#f3f0e8] px-5 py-20 text-[#172b3a]"><form onSubmit={login} className="mx-auto max-w-md border border-[#d7d5cd] bg-white p-8"><a href="/" className="text-sm font-semibold">Shedrack Ebete / Portfolio</a><p className="eyebrow mt-10">Private workspace</p><h1 className="mt-3 text-4xl tracking-[-.06em]">Admin sign in</h1><p className="mt-3 text-sm leading-6 text-[#66727a]">Sign in to update projects, work entries and training records.</p><label className="mt-8 block text-xs font-semibold">Admin email</label><input className={fieldClass + " mt-2"} type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="username"/><label className="mt-5 block text-xs font-semibold">Admin password</label><input className={fieldClass + " mt-2"} type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password"/><button className="mt-5 w-full bg-[#172b3a] px-4 py-3 text-sm text-white disabled:opacity-50" disabled={busy}>{busy ? "Signing in..." : "Sign in"}</button>{message && <p className="mt-4 text-sm text-red-700">{message}</p>}<a href="/" className="mt-6 inline-block text-xs text-[#66727a] underline">Return to website</a></form></main>;

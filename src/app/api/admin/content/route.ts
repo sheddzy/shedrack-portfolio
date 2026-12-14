@@ -1,5 +1,7 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import { isAdmin } from "@/lib/admin-auth";
+import { getPostHogClient } from "@/lib/posthog-server";
+import { emitPostHogLog, flushPostHogLogs } from "@/lib/posthog-logger";
 
 export const runtime = "nodejs";
 const FILE_PATH = "src/data/portfolio.json";
@@ -32,6 +34,23 @@ export async function PUT(request: Request) {
     body: JSON.stringify({ message: "Update portfolio content from admin dashboard", content: encoded, sha: body.sha })
   });
   const payload = await result.json().catch(() => ({}));
-  if (!result.ok) return NextResponse.json({ error: payload.message || "GitHub could not save the update." }, { status: result.status });
+  if (!result.ok) {
+    emitPostHogLog("error", "Portfolio content save failed", { route: "/api/admin/content", github_status: result.status });
+    after(() => flushPostHogLogs());
+    return NextResponse.json({ error: payload.message || "GitHub could not save the update." }, { status: result.status });
+  }
+  emitPostHogLog("info", "Portfolio content saved", { route: "/api/admin/content" });
+  after(() => flushPostHogLogs());
+  const adminId = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const posthog = getPostHogClient();
+  if (posthog && adminId) {
+    const count = (key: string) => (Array.isArray(body.content?.[key]) ? body.content[key].length : 0);
+    posthog.capture({
+      distinctId: adminId,
+      event: "portfolio_content_saved",
+      properties: { projects_count: count("projects"), work_items_count: count("workItems"), training_count: count("training") }
+    });
+    await posthog.flush().catch(() => {});
+  }
   return NextResponse.json({ ok: true, commit: payload.commit?.sha });
 }

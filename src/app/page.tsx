@@ -1,6 +1,7 @@
 import portfolioData from "@/data/portfolio.json";
 import Link from "next/link";
 import { BrandLogo } from "@/components/brand";
+import { TrackedContactLink } from "@/components/tracked-link";
 import { OperationsWorkflow, OperationsToolCloud } from "@/components/operations-visuals";
 
 const services = [
@@ -63,7 +64,7 @@ export default function Home() {
 
     <section id="consultations" className="section consultations-section"><div className="container">
       <div className="section-heading-row"><div><p className="eyebrow">03 / Consultation</p><h2 className="section-heading">Clarity for the work ahead.</h2></div><p className="section-deck">Practical, focused guidance for businesses and teams. Bring a challenge, an idea or a system that needs to work better.</p></div>
-      <div className="consultation-intro"><p>Consultation is available across all the services listed here. We can work through a specific challenge, review your current setup, or define a practical implementation plan based on your organisation’s needs.</p><a className="button-primary" href="mailto:hire@shedrackebete.online?subject=Consultation%20enquiry">Discuss a consultation ↗</a></div>
+      <div className="consultation-intro"><p>Consultation is available across all the services listed here. We can work through a specific challenge, review your current setup, or define a practical implementation plan based on your organisation’s needs.</p><TrackedContactLink className="button-primary" href="mailto:hire@shedrackebete.online?subject=Consultation%20enquiry" contactMethod="consultation_email" location="consultations">Discuss a consultation ↗</TrackedContactLink></div>
       <div className="consultation-grid">
         <article><span>01</span><div><h3>Operations & process improvement</h3><p>Workflow reviews, SOP development, role clarity, accountability structures and operational routines.</p></div></article>
         <article><span>02</span><div><h3>Project & delivery management</h3><p>Project planning, coordination, delivery tracking, stakeholder alignment and execution support.</p></div></article>
@@ -111,6 +112,6 @@ export default function Home() {
 
     <section className="atmosphere-band"><div className="container atmosphere-inner"><div><p className="eyebrow">Good work is built deliberately.</p><h2>Better systems make room for better work.</h2></div><a className="button-primary" href="#contact">Work with me ↗</a></div></section>
 
-    <footer id="contact" className="site-footer"><div className="container"><p className="eyebrow">07 / Contact</p><div className="footer-main"><div><h2>Let’s make work work better.</h2><p>Open to operations and project roles, consulting engagements, training and business setup projects.</p></div><div className="footer-actions"><a className="button-light" href="mailto:hire@shedrackebete.online">Send an email ↗</a><a href="https://wa.me/2349028085720" target="_blank" rel="noreferrer">Call on WhatsApp ↗</a><a href="tel:+2349028085720">Call +234 902 808 5720 ↗</a><a href="https://www.linkedin.com/in/shedrackebete01/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://github.com/sheddzy" target="_blank" rel="noreferrer">GitHub ↗</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Shedrack Ebete</span><span>Operations · Projects · Business systems</span><Link href="/admin">Portfolio admin</Link></div></div></footer>
+    <footer id="contact" className="site-footer"><div className="container"><p className="eyebrow">07 / Contact</p><div className="footer-main"><div><h2>Let’s make work work better.</h2><p>Open to operations and project roles, consulting engagements, training and business setup projects.</p></div><div className="footer-actions"><TrackedContactLink className="button-light" href="mailto:hire@shedrackebete.online" contactMethod="email" location="footer">Send an email ↗</TrackedContactLink><TrackedContactLink href="https://wa.me/2349028085720" target="_blank" rel="noreferrer" contactMethod="whatsapp" location="footer">Call on WhatsApp ↗</TrackedContactLink><TrackedContactLink href="tel:+2349028085720" contactMethod="phone" location="footer">Call +234 902 808 5720 ↗</TrackedContactLink><TrackedContactLink href="https://www.linkedin.com/in/shedrackebete01/" target="_blank" rel="noreferrer" contactMethod="linkedin" location="footer">LinkedIn ↗</TrackedContactLink><TrackedContactLink href="https://github.com/sheddzy" target="_blank" rel="noreferrer" contactMethod="github" location="footer">GitHub ↗</TrackedContactLink></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Shedrack Ebete</span><span>Operations · Projects · Business systems</span><Link href="/admin">Portfolio admin</Link></div></div></footer>
   </main>;
 }
