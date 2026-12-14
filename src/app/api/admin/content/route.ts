@@ -32,7 +32,7 @@ export async function GET(request: Request) {
   const target = targetFrom(request);
   try {
     const file = await githubFile(target.repo, target.path, token);
-    return NextResponse.json({ site: target.site, content: file.content, sha: file.sha });
+    return NextResponse.json({ site: target.site, content: target.site === "ai" ? { projects: file.content } : file.content, sha: file.sha });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Could not load portfolio content." }, { status: 502 });
   }
@@ -50,7 +50,9 @@ export async function PUT(request: Request) {
     // Always obtain the current blob SHA immediately before writing. This prevents
     // stale dashboard state from causing a GitHub SHA mismatch.
     const current = await githubFile(target.repo, target.path, token);
-    const encoded = Buffer.from(JSON.stringify(body.content, null, 2), "utf8").toString("base64");
+    const contentToSave = target.site === "ai" ? body.content.projects : body.content;
+    if (!contentToSave || (target.site === "ai" && !Array.isArray(contentToSave))) return NextResponse.json({ error: "Invalid AI project data." }, { status: 400 });
+    const encoded = Buffer.from(JSON.stringify(contentToSave, null, 2), "utf8").toString("base64");
     const save = await fetch(`https://api.github.com/repos/${target.repo}/contents/${target.path}`, {
       method: "PUT",
       headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Content-Type": "application/json" },
