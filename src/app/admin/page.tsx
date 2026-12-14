@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
+import { BrandLogo } from "@/components/brand";
 import {
   ArrowUpRight, BarChart3, ChevronRight, ExternalLink, Eye, FileText, FolderKanban,
   Globe2, LayoutGrid, LogOut, Moon, RefreshCw, ShieldCheck, Sparkles, Sun, WandSparkles
@@ -102,7 +103,7 @@ export default function AdminCommandCentre() {
         <div className="relative hidden min-h-[560px] flex-col justify-between overflow-hidden bg-[#0c1422] p-12 text-white md:flex">
           <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-[#1685ff]/30 shadow-[0_0_120px_#1685ff22]" />
           <div className="absolute bottom-20 right-12 h-48 w-48 rounded-full border border-[#8b7cff]/30" />
-          <div className="relative flex items-center gap-3"><div className="grid h-11 w-11 place-items-center rounded-2xl border border-white/15 bg-white/5 text-xl font-black tracking-[-.12em]">S<span className="text-[#1685ff]">E</span></div><div><p className="text-[12px] font-bold tracking-[.16em]">SHEDRACK EBETE</p><p className="mt-1 text-[9px] tracking-[.22em] text-white/40">PORTFOLIO COMMAND CENTRE</p></div></div>
+          <div className="relative"><BrandLogo light /></div>
           <div className="relative"><p className="text-[10px] font-semibold tracking-[.24em] text-[#66adff]">PRIVATE MANAGEMENT SYSTEM</p><h1 className="mt-5 max-w-md text-5xl font-semibold leading-[1.02] tracking-[-.065em]">Two portfolios.<br/>One control room.</h1><p className="mt-6 max-w-sm text-sm leading-7 text-white/55">Manage your work, publish updates and monitor both professional websites from one workspace.</p></div>
           <p className="relative text-[10px] tracking-[.16em] text-white/35">SECURE ACCESS · SHEDRACK EBETE</p>
         </div>
@@ -123,7 +124,7 @@ export default function AdminCommandCentre() {
     <main className={`min-h-screen ${shell}`}>
       <div className="flex min-h-screen">
         <aside className="hidden w-[258px] shrink-0 flex-col border-r border-[var(--line)] bg-[var(--panel)] px-5 py-6 lg:flex">
-          <div className="flex items-center gap-3 px-2"><div className="grid h-10 w-10 place-items-center rounded-2xl bg-[#1685ff] text-lg font-black tracking-[-.12em] text-white">S<span className="text-[#b9dcff]">E</span></div><div><p className="text-[11px] font-bold tracking-[.14em]">SHEDRACK EBETE</p><p className="mt-1 text-[9px] tracking-[.16em] text-[var(--muted)]">COMMAND CENTRE</p></div></div>
+          <div className="px-2"><BrandLogo /></div><p className="mt-2 px-2 text-[9px] tracking-[.16em] text-[var(--muted)]">PORTFOLIO COMMAND CENTRE</p>
           <div className="mt-12"><p className="px-3 text-[9px] font-bold tracking-[.2em] text-[var(--muted)]">CONTROL ROOM</p><div className="mt-3 flex items-center gap-3 rounded-xl border border-[#1685ff]/25 bg-[#1685ff]/10 px-3 py-3 text-sm font-semibold text-[#4b9dff]"><LayoutGrid size={17}/> Overview <span className="ml-auto h-1.5 w-1.5 rounded-full bg-[#1685ff]"/></div></div>
           <div className="mt-9"><p className="px-3 text-[9px] font-bold tracking-[.2em] text-[var(--muted)]">YOUR WEBSITES</p>{SITES.map(site=><a key={site.id} href={`/admin/workspace?site=${site.id}`} className="mt-2 flex items-center gap-3 rounded-xl px-3 py-3 text-[12px] font-medium text-[var(--soft)] transition hover:bg-[var(--panel2)] hover:text-[#1685ff]"><span className="h-2 w-2 rounded-full" style={{background:site.accent}}/>{site.name}<ArrowUpRight size={13} className="ml-auto opacity-50"/></a>)}</div>
           <div className="mt-auto rounded-2xl border border-[var(--line)] bg-[var(--panel2)] p-4"><div className="flex items-center gap-2 text-[var(--soft)]"><ShieldCheck size={15}/><span className="text-[10px] font-semibold">SECURE WORKSPACE</span></div><p className="mt-2 text-[10px] leading-5 text-[var(--muted)]">Changes are saved to the connected GitHub repositories and deployed through Vercel.</p></div>
