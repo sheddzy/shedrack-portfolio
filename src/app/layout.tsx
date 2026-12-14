@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 import { BrandLoader } from "@/components/brand";
 import { ScrollMotion } from "@/components/scroll-motion";
+
+const googleAnalyticsId = "G-MV74GZ1GTQ";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://shedrackebete.online"),
@@ -16,5 +19,27 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><BrandLoader /><ScrollMotion />{children}</body></html>;
+  return (
+    <html lang="en">
+      <body>
+        <BrandLoader />
+        <ScrollMotion />
+        {children}
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${googleAnalyticsId}`}
+          strategy="afterInteractive"
+        />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${googleAnalyticsId}', {
+              page_path: window.location.pathname,
+            });
+          `}
+        </Script>
+      </body>
+    </html>
+  );
 }
