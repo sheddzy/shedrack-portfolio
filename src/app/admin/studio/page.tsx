@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-import { ArrowLeft, ArrowUpRight, FileText, Sparkles, UploadCloud, WandSparkles } from "lucide-react";
+import { BrandLogo } from "@/components/brand";
+import { useAdminAccess, useAdminTheme } from "@/lib/admin-ui";
+import { ArrowLeft, ArrowUpRight, FileText, Sparkles, UploadCloud, WandSparkles, Sun, Moon } from "lucide-react";
 
 type Site = "operations" | "ai";
 
-export default function ContentStudio() {
+export default function ContentStudio() {\n  const access = useAdminAccess();\n  const { theme, toggleTheme } = useAdminTheme();\n  useEffect(() => { if (access.ready && !access.authenticated) window.location.replace("/admin"); }, [access.ready, access.authenticated]);
   const [site, setSite] = useState<Site>("ai");
   const [brief, setBrief] = useState("");
   const [draft, setDraft] = useState("");
@@ -27,7 +29,7 @@ export default function ContentStudio() {
   }
 
   async function generate(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault(); setBusy(true); setError(""); setNotice(""); setDraft("");
+    event.preventDefault(); if (!access.authenticated) { setError("Your admin session has expired. Sign in again."); return; } setBusy(true); setError(""); setNotice(""); setDraft("");
     try {
       const response = await fetch("/api/admin/generate", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -53,7 +55,7 @@ export default function ContentStudio() {
   return (
     <main className="min-h-screen bg-[#090d15] px-4 py-6 text-[#f3f5fa] sm:px-7 sm:py-9">
       <div className="mx-auto max-w-5xl">
-        <a href="/admin" className="inline-flex items-center gap-2 text-xs text-[#8491a3] hover:text-white"><ArrowLeft size={14}/> Command centre</a>
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#263242] pb-5"><BrandLogo light /><div className="flex items-center gap-2"><a href="/admin" className="rounded-lg border border-[#263242] px-3 py-2 text-xs text-[#b5c0ce] hover:text-white">Command centre</a><a href="/admin/workspace?site=ai" className="hidden rounded-lg border border-[#263242] px-3 py-2 text-xs text-[#b5c0ce] hover:text-white sm:inline">AI workspace</a><button onClick={toggleTheme} aria-label="Toggle dashboard theme" className="rounded-lg border border-[#263242] p-2 text-[#b5c0ce]">{theme==="dark"?<Sun size={15}/>:<Moon size={15}/>}</button></div></div><a href="/admin" className="mt-6 inline-flex items-center gap-2 text-xs text-[#8491a3] hover:text-white"><ArrowLeft size={14}/> Back to command centre</a>
         <div className="mt-8 flex items-start gap-4"><div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-[#8b7cff]/25 bg-[#8b7cff]/10 text-[#a99fff]"><WandSparkles size={22}/></div><div><p className="text-[10px] font-bold tracking-[.2em] text-[#a99fff]">GEMINI · CONTENT STUDIO</p><h1 className="mt-2 text-3xl font-semibold tracking-[-.06em] sm:text-4xl">Build a case study from your source.</h1><p className="mt-3 max-w-2xl text-sm leading-7 text-[#8491a3]">Describe a product, paste project notes or load a text document. Gemini will structure an unpublished draft for your selected portfolio. You review it before anything is saved or published.</p></div></div>
 
         <form onSubmit={generate} className="mt-8 grid gap-5 lg:grid-cols-[.8fr_1.2fr]">
