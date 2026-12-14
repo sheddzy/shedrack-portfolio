@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
+import "./admin/admin-theme.css";
 import { BrandLoader } from "@/components/brand";
 import { ScrollMotion } from "@/components/scroll-motion";
 
