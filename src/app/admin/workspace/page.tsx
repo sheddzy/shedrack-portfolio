@@ -69,6 +69,7 @@ export default function AdminPage() {
     setAuthenticated(true);
   }, [selectedSite]);
 
+  useEffect(() => { const requested = new URLSearchParams(window.location.search).get("site"); if (requested === "ai" || requested === "operations") setSelectedSite(requested); }, []);
   useEffect(() => { loadContent(selectedSite).catch(() => undefined); }, [loadContent, selectedSite]);
 
   async function login(event: FormEvent) {
