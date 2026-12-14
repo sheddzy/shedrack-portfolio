@@ -89,7 +89,7 @@ export default function AdminCommandCentre() {
       total: all.length,
       published: all.filter(isPublished).length,
       drafts: all.filter(item => !isPublished(item)).length,
-      projects: [...list(ops.projects).map(item => ({ ...item, site: "operations" as Site })), ...aiEntries.map(item => ({ ...item, site: "ai" as Site }))].slice(0, 6)
+      projects: [...list(ops.projects).map((item): Entry & { site: Site } => ({ ...item, site: "operations" })), ...aiEntries.map((item): Entry & { site: Site } => ({ ...item, site: "ai" }))].slice(0, 6)
     };
   }, [content]);
 
