@@ -357,3 +357,28 @@ button, input, textarea { font: inherit; }
 [data-admin-shell][data-admin-theme="light"] .text-\[\#f3f5fa\],
 [data-admin-shell][data-admin-theme="light"] .text-white{color:#111827!important}
 [data-admin-shell][data-admin-theme="light"] [class*="border-[#263"]{border-color:#e1e6ed!important}
+
+
+/* Portfolio control room visual language */
+.admin-command-centre,.admin-workspace,.admin-studio{font-family:Inter,Manrope,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.admin-theme-dark.admin-command-centre{background:radial-gradient(ellipse at 76% 0%,rgba(22,133,255,.09),transparent 34%),radial-gradient(ellipse at 12% 86%,rgba(82,75,170,.08),transparent 35%),#080b12}
+.admin-theme-light.admin-command-centre{background:radial-gradient(ellipse at 82% 0%,rgba(22,133,255,.06),transparent 35%),#f2f4f7}
+.admin-command-centre aside{background:linear-gradient(180deg,rgba(17,24,37,.98),rgba(10,15,24,.99))}
+.admin-theme-light.admin-command-centre aside{background:linear-gradient(180deg,#fff,#f8fafc)}
+.admin-command-centre article,.admin-command-centre section>section{transition:border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.admin-command-centre article:hover{border-color:rgba(22,133,255,.36);transform:translateY(-2px);box-shadow:0 14px 38px rgba(0,0,0,.12)}
+.admin-command-centre h2,.admin-command-centre h3,.admin-workspace h1,.admin-workspace h2,.admin-studio h1{letter-spacing:-.055em}
+.admin-workspace aside{box-shadow:12px 0 42px rgba(0,0,0,.04)}
+.admin-theme-dark.admin-workspace aside{background:linear-gradient(180deg,#101925,#0c121c);border-color:#263342}
+.admin-theme-dark.admin-workspace header{background:rgba(15,22,33,.94);border-color:#263342}
+.admin-theme-dark.admin-workspace main{color:#e8edf5}
+.admin-theme-dark.admin-workspace [class*="bg-[#20264b]"]{background:linear-gradient(135deg,#14263e,#151b35)!important}
+.admin-theme-dark.admin-workspace [class*="bg-[#f0f0ff]"]{background:rgba(22,133,255,.14)!important;color:#71b5ff!important}
+.admin-theme-dark.admin-workspace [class*="bg-emerald-50"]{background:rgba(16,185,129,.12)!important;color:#6ee7b7!important}
+.admin-theme-dark.admin-workspace [class*="bg-amber-50"]{background:rgba(245,158,11,.12)!important;color:#fcd34d!important}
+.admin-theme-dark.admin-workspace [class*="bg-red-50"]{background:rgba(239,68,68,.12)!important;color:#fca5a5!important}
+.admin-studio{background-image:radial-gradient(ellipse at 80% 0%,rgba(117,104,237,.1),transparent 36%)}
+.admin-studio section{box-shadow:0 20px 60px rgba(0,0,0,.08)}
+.admin-theme-light.admin-studio{background:#f2f4f7!important;color:#111827!important}
+.admin-theme-light.admin-studio section{background:#fff!important;border-color:#e1e6ed!important}
+.admin-theme-light.admin-studio textarea,.admin-theme-light.admin-studio select{background:#f8fafc!important;color:#111827!important;border-color:#dce3ec!important}
