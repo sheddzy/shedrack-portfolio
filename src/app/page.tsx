@@ -12,7 +12,8 @@ const services = [
   ["06", "Website setup", "Business website setup, domain connection, hosting and launch support."]
 ];
 
-const projects = portfolioData.projects.filter((project: { published?: boolean }) => project.published !== false);
+type PortfolioProject = (typeof portfolioData.projects)[number] & { published?: boolean };
+const projects = portfolioData.projects.filter((project) => (project as PortfolioProject).published !== false);
 const websites = portfolioData.websites;
 const training = portfolioData.training;
 type WorkItem = { id: string; name: string; type: string; description: string; url?: string; status?: string };
