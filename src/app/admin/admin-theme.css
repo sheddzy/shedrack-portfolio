@@ -188,3 +188,60 @@
 .admin-workspace [class*="text-[#858c9c]"],
 .admin-workspace [class*="text-[#9298a8]"],
 .admin-workspace [class*="text-[#9ba1ae]"] { color: var(--admin-muted) !important; }
+
+
+/* Portfolio admin login — animated curved reveal and glossy spheres, using the existing violet/amber brand. */
+.portfolio-auth-effects > div > div:first-child {
+  position: relative;
+  isolation: isolate;
+}
+.portfolio-auth-effects > div > div:first-child::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 78% 14%, rgba(214,200,234,.2), transparent 34%),
+    linear-gradient(135deg, rgba(113,76,182,.36), rgba(12,20,34,.08) 55%, rgba(245,158,11,.12));
+  clip-path: polygon(100% 0,100% 100%,0 100%,5% 96%,1% 90%,7% 82%,2% 74%,8% 65%,3% 56%,9% 47%,4% 38%,10% 29%,5% 20%,11% 11%,7% 5%);
+  animation: portfolio-liquid-reveal 1.6s cubic-bezier(.77,0,.18,1) both;
+}
+.portfolio-auth-effects > div > div:first-child > .relative {
+  z-index: 1;
+}
+.portfolio-auth-effects > div > div:first-child > .absolute {
+  animation: portfolio-ring-float 8s ease-in-out infinite;
+}
+.portfolio-auth-effects > div > div:first-child > .absolute:nth-child(2) {
+  animation-delay: -3s;
+}
+.portfolio-auth-effects > div > div:first-child::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 27%;
+  right: 18%;
+  width: 84px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 29% 23%,rgba(255,255,255,.98) 0 3%,rgba(255,255,255,.58) 7%,transparent 19%),
+    radial-gradient(circle at 35% 32%,#f0e9ff 0%,#a58bd4 23%,#714cb6 58%,#2d2442 100%);
+  box-shadow: inset -11px -14px 20px rgba(5,8,16,.34),inset 8px 9px 14px rgba(255,255,255,.3),0 22px 38px rgba(0,0,0,.28);
+  animation: portfolio-ring-float 7s ease-in-out infinite;
+}
+@keyframes portfolio-liquid-reveal {
+  from { transform: translateX(42%) scaleX(.72); opacity: .1; }
+  to { transform: translateX(0) scaleX(1); opacity: 1; }
+}
+@keyframes portfolio-ring-float {
+  0%,100% { transform: translate3d(0,0,0) rotate(0); }
+  50% { transform: translate3d(-12px,-18px,0) rotate(8deg); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .portfolio-auth-effects > div > div:first-child::before,
+  .portfolio-auth-effects > div > div:first-child::after,
+  .portfolio-auth-effects > div > div:first-child > .absolute { animation:none!important; }
+}
