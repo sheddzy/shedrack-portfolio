@@ -165,16 +165,48 @@ export default function AdminPage() {
 
   async function uploadImage(file?: File) {
     if (!file || !activeEntry) return;
-    const form = new FormData(); form.append("file", file);
+    const key = sectionMap[section as keyof typeof sectionMap];
+    if (!key) { setMessage("Images can only be attached to project or work entries."); return; }
+    const form = new FormData();
+    form.append("file", file);
+    form.append("site", selectedSite);
     setBusy(true);
+    setMessage("Uploading image to permanent portfolio storage…");
     try {
-      form.append("site", selectedSite);
       const response = await fetch("/api/admin/upload", { method: "POST", body: form });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Upload failed.");
-      updateEntry("image", data.url); setMessage("Image uploaded. Save the project to apply it.");
-    } catch (error) { setMessage(error instanceof Error ? error.message : "Image upload failed."); }
-    finally { setBusy(false); }
+      if (typeof data.url !== "string" || !data.url.startsWith("https://")) {
+        throw new Error("The storage service did not return a permanent image URL.");
+      }
+
+      // Persist the image URL with the entry immediately. The uploaded binary is
+      // already committed to the selected portfolio repository by the upload API.
+      const updatedEntry = { ...activeEntry, image: data.url };
+      const entries = content[key] || [];
+      const exists = entries.some((entry: Entry) => entry.id === updatedEntry.id);
+      const next = {
+        ...content,
+        [key]: exists
+          ? entries.map((entry: Entry) => entry.id === updatedEntry.id ? updatedEntry : entry)
+          : [...entries, updatedEntry]
+      };
+      const saveResponse = await fetch(`/api/admin/content?site=${selectedSite}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: next })
+      });
+      const saved = await saveResponse.json();
+      if (!saveResponse.ok) throw new Error(saved.error || "Image uploaded, but the project record could not be saved. Retry Save entry.");
+      setActiveEntry(updatedEntry);
+      setContent(next);
+      await loadContent(selectedSite);
+      setMessage("Image uploaded and saved to permanent portfolio storage. The website will update after deployment completes.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Image upload failed.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   function removeEntry(entry: Entry) {
