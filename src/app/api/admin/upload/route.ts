@@ -62,7 +62,7 @@ export async function POST(request: Request) {
     // Pin the URL to the exact commit containing the uploaded binary. This avoids
     // branch-name mismatches and ensures the returned asset is immutable.
     const url = site === "ai"
-      ? `https://portfolio.shedrackebete.online/api/portfolio-image?file=${encodeURIComponent(path.split("/").pop() || "")}&ref=${commitSha}`
+      ? `https://www.shedrackebete.online/api/portfolio-image?file=${encodeURIComponent(path.split("/").pop() || "")}&ref=${commitSha}`
       : `https://raw.githubusercontent.com/${repo}/${commitSha}/${path}`;
     return NextResponse.json({ ok: true, site, repo, branch: targetBranch, path, commit: commitSha, url });
   } catch (error) {
