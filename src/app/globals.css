@@ -445,5 +445,4 @@ button, input, textarea { font: inherit; }
 
 /* Final wordmark and typography refinements */
 :root { --font-editorial: 'Manrope', 'DM Sans', Arial, sans-serif; }
-.brand-symbol-image { display:none; }
 .wordmark span,.brand-name strong { color:#A4E879; }
