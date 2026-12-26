@@ -31,10 +31,9 @@ BUSINESS OPERATIONS · SYSTEMS IMPLEMENTATION · AI & AUTOMATION
 ## Featured section order
 1. Personal consulting website — https://shedrackebete.online
 2. Technical portfolio — https://portfolio.shedrackebete.online
-3. AtelierOS case study
-4. Richy ERP case study
-5. ThriftPay case study
-6. Sabi Writers SOMS case study
+3. AtelierOS project
+4. Sowvera project
+5. OptiFlow Ops Solutions
 
 ## Services to list
 - Business Consulting
