@@ -259,6 +259,74 @@
       "contribution": "Connects operations management and project delivery practices with practical digital workflow design.",
       "statusDetail": "Ongoing practice; examples vary by project.",
       "lessons": "Good project systems make ownership and next actions visible without adding unnecessary administrative overhead."
+    },
+    {
+      "id": "sabi-writers-soms",
+      "name": "Sabi Writers SOMS",
+      "type": "Writers operations management system",
+      "description": "A proposed operations management platform for a writing organisation, connecting project assignments, writer and editor workloads, deadlines, daily reporting and management review.",
+      "url": "https://sabi-writers-soms-iota.vercel.app",
+      "status": "Prototype / proposal",
+      "image": "",
+      "logo": "",
+      "summary": "Sabi Writers SOMS is a proposed system for giving management and staff a shared view of project delivery, workload, deadlines and daily operational reporting.",
+      "problem": "Writing teams need a consistent way to assign work, track progress, coordinate writers and editors, surface deadline risks and review daily activity.",
+      "purpose": "Demonstrate a hybrid operations system that supports staff execution and management oversight across projects, finance, documents and communication.",
+      "goals": [
+        "Track project assignments and delivery milestones.",
+        "Make writer and editor workload visible.",
+        "Collect and review staff daily reports.",
+        "Support management dashboards and project reviews.",
+        "Provide role-aware staff and admin experiences."
+      ],
+      "solution": "A proposed operations management system with project tracking, staff reporting and management review workflows.",
+      "role": "Product concept, operations workflow design, requirements definition, interface development and proposal preparation.",
+      "features": [
+        "Project assignment and tracking",
+        "Writer and editor workload visibility",
+        "Deadlines and milestones",
+        "Daily staff reports",
+        "Admin review and management dashboards",
+        "Finance, documents, leave and communication modules",
+        "Staff and admin access modes"
+      ],
+      "outcome": "A demonstration and proposal build was prepared for review. Client adoption and operational outcomes have not been established.",
+      "contribution": "Translated the organisation's operating needs into a demonstrable workflow and system proposal.",
+      "statusDetail": "Prototype and proposal stage; production adoption not confirmed.",
+      "lessons": "Useful management dashboards depend on reliable staff workflows, clear ownership and consistent reporting routines."
+    },
+    {
+      "id": "operiq",
+      "name": "OperiQ",
+      "type": "AI agents and business automation platform",
+      "description": "A web-first AI agent business concept focused on helping organisations automate customer interactions and routine operations with configurable autonomy and human oversight.",
+      "url": "",
+      "status": "Concept / product development",
+      "image": "",
+      "logo": "",
+      "summary": "OperiQ is a planned AI agent platform for business workflows such as social media engagement, customer responses, bookings and routine automations, with autopilot, approval-based and collaborative operating modes.",
+      "problem": "Businesses often handle customer messages, enquiries, bookings and repetitive administrative tasks across disconnected channels, making timely and consistent responses difficult to maintain.",
+      "purpose": "Develop an AI-enabled operating layer that can carry out routine business tasks while allowing owners and teams to control permissions, approvals and escalation.",
+      "goals": [
+        "Support AI-assisted customer and social interactions.",
+        "Automate routine enquiries and booking workflows.",
+        "Offer configurable autonomy, approval and collaboration modes.",
+        "Keep business owners in control through permissions, monitoring and escalation."
+      ],
+      "solution": "A planned web-first agent platform combining AI task execution, workflow automation and human-in-the-loop controls.",
+      "role": "Business concept development, product direction, workflow design and implementation planning.",
+      "features": [
+        "AI-assisted social and customer replies",
+        "Enquiry handling and booking workflows",
+        "Routine business task automation",
+        "Autopilot mode for approved tasks",
+        "Human approval mode for sensitive actions",
+        "Collaborative mode with team oversight"
+      ],
+      "outcome": "OperiQ is at concept and product-development stage. No live customer deployment, integrations or commercial outcomes are being claimed.",
+      "contribution": "Defined the product direction around practical business autonomy, configurable human oversight and everyday operational use cases.",
+      "statusDetail": "Concept / product development; live product availability not confirmed.",
+      "lessons": "Business agents need clear permissions, reliable escalation and human control—not autonomy without operational safeguards."
     }
   ],
   "workItems": [],
