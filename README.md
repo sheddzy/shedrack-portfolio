@@ -1,6 +1,6 @@
 # Shedrack Ebete Portfolio
 
-Personal portfolio for operations management, project management, HR operations, corporate training, business systems, professional email setup and website setup.
+Personal brand and consulting portfolio for AI, business systems, automation, operations transformation and project delivery.
 
 ## Stack
 - Next.js App Router

@@ -397,3 +397,53 @@ button, input, textarea { font: inherit; }
 /* Keep CTA labels white and consistent across every portfolio page. */
 .button-primary,.button-primary:link,.button-primary:visited,.button-primary:hover,.button-primary:focus-visible,.button-dark,.button-dark:link,.button-dark:visited,.button-dark:hover,.button-dark:focus-visible,.button-light,.button-light:link,.button-light:visited,.button-light:hover,.button-light:focus-visible,.button-outline,.button-outline:link,.button-outline:visited,.button-outline:hover,.button-outline:focus-visible,.project-links a,a[class*="bg-black"],a[class*="bg-"][class*="rounded-full"]{color:#fff!important}
 .button-light,.button-outline{background:var(--color-midnight-wine);border-color:var(--color-midnight-wine)}
+
+/* Shedrack Ebete — AI & Business Systems Consultant identity */
+:root {
+  --color-midnight-wine: #101D32;
+  --color-royal-violet: #A4E879;
+  --color-lilac-mist: #DDEFCF;
+  --color-deep-lagoon: #101D32;
+  --color-warm-parchment: #F7F8F5;
+  --color-soft-mist: #E1E6DF;
+  --color-ink-charcoal: #202833;
+  --color-stone-gray: #5E6872;
+  --color-paper-white: #FFFFFF;
+  --paper: #F7F8F5;
+  --ink: #202833;
+  --muted: #5E6872;
+  --line: #E1E6DF;
+  --blue: #101D32;
+  --navy: #101D32;
+  --cream: #F7F8F5;
+}
+.eyebrow,.note-label,.training-list article > div > span { color:#477D32; }
+.button-primary { background:#101D32; color:#fff; }
+.button-primary:hover { background:#1A3151; }
+.button-light { background:#A4E879; border-color:#A4E879; color:#101D32; }
+.button-outline { border-color:#101D32; color:#101D32; }
+.hero { background:#101D32; }
+.hero-shade { background:linear-gradient(90deg,rgba(8,18,32,.82),rgba(8,18,32,.55) 55%,rgba(8,18,32,.62)),linear-gradient(0deg,rgba(8,18,32,.42),transparent 45%); }
+.hero h1 em { color:#A4E879; }
+.note-label { color:#477D32; }
+.site-footer,.announcement { background:#101D32; }
+.site-footer .eyebrow { color:#A4E879; }
+.feature-band { background:#101D32; }
+.feature-art { background:radial-gradient(circle at 25% 40%,rgba(164,232,121,.22),transparent 45%),linear-gradient(135deg,#1B3555,#101D32); }
+.feature-copy .eyebrow { color:#A4E879; }
+.atmosphere-band { background:radial-gradient(ellipse at 68% 50%,rgba(164,232,121,.18),transparent 36%),#F7F8F5; }
+.pillar-list { margin:18px 0 0;padding:0;list-style:none;display:grid;gap:7px; }
+.pillar-list li { color:var(--muted);font-size:12px; }
+.pillar-list li:before { content:"— ";color:#477D32; }
+.approach-steps { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:48px; }
+.approach-steps article { border-top:1px solid var(--line);padding-top:18px; }
+.approach-steps article>span { color:#477D32;font-size:11px;letter-spacing:.12em; }
+.approach-steps h3 { margin:14px 0 8px;font-size:19px;font-weight:600; }
+.approach-steps p { margin:0;color:var(--muted);font-size:13px;line-height:1.7; }
+@media(max-width:760px){.approach-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:480px){.approach-steps{grid-template-columns:1fr;}}
+
+/* Final wordmark and typography refinements */
+:root { --font-editorial: 'Manrope', 'DM Sans', Arial, sans-serif; }
+.brand-symbol-image { display:none; }
+.wordmark span,.brand-name strong { color:#A4E879; }
