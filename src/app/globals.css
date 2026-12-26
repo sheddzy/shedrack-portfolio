@@ -442,3 +442,8 @@ button, input, textarea { font: inherit; }
 .approach-steps p { margin:0;color:var(--muted);font-size:13px;line-height:1.7; }
 @media(max-width:760px){.approach-steps{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:480px){.approach-steps{grid-template-columns:1fr;}}
+
+/* Final wordmark and typography refinements */
+:root { --font-editorial: 'Manrope', 'DM Sans', Arial, sans-serif; }
+.brand-symbol-image { display:none; }
+.wordmark span,.brand-name strong { color:#A4E879; }
