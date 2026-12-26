@@ -30,7 +30,7 @@ Shedrack Ebete helps organisations improve business operations and implement int
 ## Content themes
 1. Business process problems and how to diagnose them.
 2. Behind-the-scenes explanations of systems and workflows.
-3. Case studies from AtelierOS, Richy ERP, ThriftPay and Sabi Writers SOMS.
+3. Updates and case studies from AtelierOS, Sowvera and OptiFlow Ops Solutions.
 4. Practical AI and automation use cases for Nigerian SMEs.
 5. Lessons from operations and project delivery.
 6. Career reflections on combining operations knowledge with technical implementation.
